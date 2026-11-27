@@ -1,0 +1,111 @@
+{
+  "profile_id": "qdrant-1.19-cluster",
+  "sut": "qdrant",
+  "release": "Qdrant 1.19.x",
+  "topology": "standalone_and_3node_cluster",
+  "api_path": "HTTP/gRPC (qdrant-client 1.19.x)",
+  "vendor_baseline": {
+    "engine": "Qdrant 1.19.x",
+    "image_digest": null,
+    "sdk_version": null
+  },
+  "model_topology": {
+    "modes": ["standalone", "cluster"],
+    "primary_key": "uint64 Point ID",
+    "vector": "Dense vector size=128, Cosine",
+    "cluster_params": {"replication_factor": null, "shard_number": null}
+  },
+  "consistency_knobs": {
+    "wait": [false, true],
+    "write_consistency_factor": [1, 2, 3],
+    "ordering": ["weak", "medium", "strong"],
+    "read_consistency": [1, "majority", "quorum", "all"],
+    "read_affinity": true,
+    "prevent_unoptimized": [false, true]
+  },
+  "write_semantics": {
+    "operations": ["Upsert Point", "Update Vectors", "Set Payload", "Delete"],
+    "duplicate_pk": "Upsert overwrites whole point by ID",
+    "wcf_error_status": "INDETERMINATE (possible partial apply)"
+  },
+  "read_search_path": {
+    "point_read": "Retrieve",
+    "exact_search": "Query/Search with params.exact=true",
+    "ann_search": "HNSW with payload index & optimizer status"
+  },
+  "atomic_scope": {
+    "allowed": "single Point operation completed with wait=true under ordering/WCF/read_consistency",
+    "forbidden_overgeneralization": ["multi-point batch all-or-nothing", "linearizability under default ordering=weak", "treating WCF error as unapplied"]
+  },
+  "canonical_filter": {
+    "dialect": "Qdrant JSON Payload Filter",
+    "null_semantics": "is_null / is_empty"
+  },
+  "observation_map": {
+    "primitives": ["EXISTS", "META", "VEC", "TAG", "SEARCH", "TIME"],
+    "version_field": "payload.version",
+    "epsilon_mode": "float32"
+  },
+  "fault_recovery": {
+    "supported_levels": ["R0", "R1", "R2", "R3"],
+    "faults": ["node_stop", "node_kill", "network_partition", "leader_change", "shard_transfer"]
+  },
+  "claims": [
+    {
+      "claim_id": "QD-01",
+      "provenance": "V",
+      "summary": "Point contains ID, vector and optional payload; Upsert overwrites whole point with same ID.",
+      "scope_and_impact": "Base atomic unit is 1 single point; do not generalize multi-point batch as all-or-nothing.",
+      "evidence_ids": ["E06", "E07"]
+    },
+    {
+      "claim_id": "QD-02",
+      "provenance": "V",
+      "summary": "Async updates: wait=false acknowledges queueing only; wait=true waits for completion.",
+      "scope_and_impact": "P5/P7 require wait=true; stale reads after wait=false are permissible.",
+      "evidence_ids": ["E07", "E08"]
+    },
+    {
+      "claim_id": "QD-03",
+      "provenance": "V",
+      "summary": "In distributed cluster, Raft manages topology/metadata only; point data does not go through Raft.",
+      "scope_and_impact": "Do not enforce P8 on default ordering=weak; replicas may temporarily diverge.",
+      "evidence_ids": ["E09"]
+    },
+    {
+      "claim_id": "QD-04",
+      "provenance": "V",
+      "summary": "Supports WCF, read_consistency (1/majority/quorum/all), Read Affinity (v1.19.0+) and ordering (weak/medium/strong).",
+      "scope_and_impact": "P8 tested at V(c) only under ordering=strong + compatible read_consistency, noting shard transfer/leader loss exceptions.",
+      "evidence_ids": ["E09", "E16"]
+    },
+    {
+      "claim_id": "QD-05",
+      "provenance": "V",
+      "summary": "Write failing WCF returns error but may have partially applied on some replicas.",
+      "scope_and_impact": "Error does not imply ABORTED; must assign INDETERMINATE and verify idempotency on retry.",
+      "evidence_ids": ["E09"]
+    },
+    {
+      "claim_id": "QD-06",
+      "provenance": "V",
+      "summary": "wait=true waits for apply; prevent_unoptimized additionally waits for optimizer indexing.",
+      "scope_and_impact": "Separate applied state from HNSW indexed state; never fabricate physical delay T(ms).",
+      "evidence_ids": ["E08", "E18", "E22"]
+    },
+    {
+      "claim_id": "QD-07",
+      "provenance": "R",
+      "summary": "Qdrant does not publish SQL-style multi-point ACID transactions.",
+      "scope_and_impact": "Partial batch failure tests (S7) are exploratory [R].",
+      "evidence_ids": ["E09"]
+    },
+    {
+      "claim_id": "QD-08",
+      "provenance": "A",
+      "summary": "Standalone single-node behavior does not prove replicated cluster semantics.",
+      "scope_and_impact": "Separate standalone and cluster profiles; lock replication_factor and shard_number.",
+      "evidence_ids": ["E09"]
+    }
+  ]
+}
