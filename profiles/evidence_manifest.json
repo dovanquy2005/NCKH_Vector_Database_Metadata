@@ -1,0 +1,28 @@
+{
+  "manifest_version": "1.0",
+  "description": "22 official technical evidence sources (E01-E22) per Appendix A Table A.1 of Phuong_phap_luan_VectorDB.pdf",
+  "evidence": [
+    {"id": "E01", "sut": "pgvector", "claims": ["PG-01", "PG-05"], "title": "PostgreSQL 18 Docs — Transactions", "url": "https://www.postgresql.org/docs/18/tutorial-transactions.html", "snapshot_path": null, "sha256": null},
+    {"id": "E02", "sut": "pgvector", "claims": ["PG-01", "PG-02"], "title": "PostgreSQL 18 Docs — Transaction Isolation", "url": "https://www.postgresql.org/docs/18/transaction-iso.html", "snapshot_path": null, "sha256": null},
+    {"id": "E03", "sut": "pgvector", "claims": ["PG-02"], "title": "PostgreSQL 18 Docs — MVCC", "url": "https://www.postgresql.org/docs/18/mvcc.html", "snapshot_path": null, "sha256": null},
+    {"id": "E04", "sut": "pgvector", "claims": ["PG-03", "PG-04", "PG-05"], "title": "pgvector v0.8.6 Upstream Repo", "url": "https://github.com/pgvector/pgvector/tree/v0.8.6", "snapshot_path": null, "sha256": null},
+    {"id": "E05", "sut": "pgvector", "claims": ["PG-06"], "title": "PostgreSQL 18 Docs — WAL Configuration", "url": "https://www.postgresql.org/docs/18/runtime-config-wal.html", "snapshot_path": null, "sha256": null},
+    {"id": "E06", "sut": "qdrant", "claims": ["QD-01"], "title": "Qdrant Points Docs — Point Structure", "url": "https://qdrant.tech/documentation/manage-data/points/", "snapshot_path": null, "sha256": null},
+    {"id": "E07", "sut": "qdrant", "claims": ["QD-01", "QD-02"], "title": "Qdrant Points Docs — wait=false/true", "url": "https://qdrant.tech/documentation/manage-data/points/", "snapshot_path": null, "sha256": null},
+    {"id": "E08", "sut": "qdrant", "claims": ["QD-02", "QD-06"], "title": "Qdrant Optimizer Docs — wait=true & prevent_unoptimized", "url": "https://qdrant.tech/documentation/ops-optimization/optimizer/", "snapshot_path": null, "sha256": null},
+    {"id": "E09", "sut": "qdrant", "claims": ["QD-03", "QD-04", "QD-05", "QD-07", "QD-08"], "title": "Qdrant Consistency & Horizontal Scaling", "url": "https://qdrant.tech/documentation/scaling/consistency-guarantees/", "snapshot_path": null, "sha256": null},
+    {"id": "E10", "sut": "milvus", "claims": ["MV-01"], "title": "Milvus v2.6.x Insert — Duplicate PK behavior", "url": "https://milvus.io/docs/v2.6.x/insert-update-delete.md", "snapshot_path": null, "sha256": null},
+    {"id": "E11", "sut": "milvus", "claims": ["MV-01", "MV-05"], "title": "Milvus v2.6.x Upsert — override vs merge & concurrent same-key", "url": "https://milvus.io/docs/v2.6.x/upsert-entities.md", "snapshot_path": null, "sha256": null},
+    {"id": "E12", "sut": "milvus", "claims": ["MV-02", "MV-03"], "title": "Milvus v2.6.x Consistency Levels & GuaranteeTs", "url": "https://milvus.io/docs/v2.6.x/consistency.md", "snapshot_path": null, "sha256": null},
+    {"id": "E13", "sut": "milvus", "claims": ["MV-03", "MV-04"], "title": "Milvus v2.6.x Timestamp & ServiceTime", "url": "https://milvus.io/docs/v2.6.x/timestamp.md", "snapshot_path": null, "sha256": null},
+    {"id": "E14", "sut": "milvus", "claims": ["MV-06", "MV-07"], "title": "Milvus v2.6.x Architecture Overview", "url": "https://milvus.io/docs/v2.6.x/architecture_overview.md", "snapshot_path": null, "sha256": null},
+    {"id": "E15", "sut": "pgvector", "claims": ["PG-03"], "title": "pgvector Releases (v0.8.6)", "url": "https://github.com/pgvector/pgvector/releases", "snapshot_path": null, "sha256": null},
+    {"id": "E16", "sut": "qdrant", "claims": ["QD-04"], "title": "Qdrant 1.19.x API Reference Index", "url": "https://api.qdrant.tech/v-1-19-x/llms.txt", "snapshot_path": null, "sha256": null},
+    {"id": "E17", "sut": "milvus", "claims": ["MV-02"], "title": "Milvus v2.6.x Docs Index", "url": "https://milvus.io/docs/v2.6.x", "snapshot_path": null, "sha256": null},
+    {"id": "E18", "sut": "qdrant", "claims": ["QD-06"], "title": "Qdrant Search Docs — exact=true vs HNSW", "url": "https://qdrant.tech/documentation/search/search/", "snapshot_path": null, "sha256": null},
+    {"id": "E19", "sut": "milvus", "claims": ["MV-02"], "title": "Milvus v2.6.x FLAT & Index Explained", "url": "https://milvus.io/docs/v2.6.x/flat.md", "snapshot_path": null, "sha256": null},
+    {"id": "E20", "sut": "pgvector", "claims": ["PG-04"], "title": "pgvector v0.8.6 README — exact vs HNSW & iterative_scan", "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.6/README.md", "snapshot_path": null, "sha256": null},
+    {"id": "E21", "sut": "milvus", "claims": ["MV-01"], "title": "Milvus v2.6.x Metric Types (L2, IP, COSINE)", "url": "https://milvus.io/docs/v2.6.x/metric.md", "snapshot_path": null, "sha256": null},
+    {"id": "E22", "sut": "qdrant", "claims": ["QD-06"], "title": "Qdrant Indexing Docs — HNSW & Payload Index", "url": "https://qdrant.tech/documentation/manage-data/indexing/", "snapshot_path": null, "sha256": null}
+  ]
+}
