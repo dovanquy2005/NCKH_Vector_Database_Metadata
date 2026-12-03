@@ -1,0 +1,16 @@
+scenario,name,status,W,P0,P1a,P1b,P1c,P2,P2-APP,P3,P4,P5,P6,P7a,P7b,P8,profiles,deterministic,rq
+S1,Static existence,core,secondary,secondary,primary,primary,NA,NA,NA,NA,NA,NA,secondary,NA,NA,secondary,PG-AUTOCOMMIT;QD-1NODE-WAIT,yes,RQ1;RQ3
+S2,Single-object versions,core,NA,primary,NA,secondary,NA,primary,NA,NA,NA,NA,primary,primary,primary,primary,all,yes,RQ1;RQ3
+S3,Filter soundness and completeness,core,primary,secondary,NA,NA,NA,NA,NA,primary,primary,NA,secondary,NA,NA,secondary,all,no,RQ1;RQ2;RQ3;RQ4
+S4,Delete and filter-exit visibility,core,secondary,primary,NA,primary,NA,NA,NA,primary,secondary,primary,secondary,secondary,NA,secondary,all,yes,RQ1;RQ2;RQ3
+S5,Contended writers on hot keys,core,NA,primary,NA,secondary,primary,primary,NA,NA,NA,NA,primary,NA,NA,primary,all,no,RQ3;RQ4
+S6,Case A vs Case B,core,NA,secondary,NA,NA,NA,primary,primary,NA,NA,NA,secondary,NA,NA,secondary,all,yes,RQ1;RQ2;RQ3
+S7,Batch partial visibility,deferred,,,,,,,,,,,,,,,,,
+S8,Timeouts retries indeterminate ops (PG core; Qdrant exploratory),core,NA,primary,NA,primary,NA,primary,NA,NA,NA,secondary,primary,NA,NA,primary,PG-AUTOCOMMIT;QD-1NODE-WAIT,yes,RQ1;RQ3
+S9,Restart/crash at ack boundary,deferred,,,,,,,,,,,,,,,,,
+S10,Replica faults and partitions,deferred,,,,,,,,,,,,,,,,,
+S11,Consistency-profile sensitivity (reruns S2 S4 S6),core,secondary,primary,NA,primary,NA,primary,primary,primary,secondary,primary,primary,primary,primary,primary,all,yes,RQ2;RQ3
+S11-LOAD,S11 under background load (Qdrant; reruns S2 S4 S6 + drain),variant-descriptive,secondary,primary,NA,primary,NA,primary,primary,primary,secondary,primary,primary,primary,primary,primary,QD-1NODE-WAIT;QD-1NODE-NOWAIT,no,RQ2;RQ3
+S12,ANN negative control,core,primary,NA,NA,NA,NA,NA,NA,primary,primary,NA,NA,NA,NA,NA,PG-AUTOCOMMIT;QD-1NODE-WAIT,yes,RQ1;RQ2
+S13,Known-bug positive controls (Qdrant 1.19.2 vs 1.20.2),core-if-scope-B,NA,NA,NA,NA,NA,NA,NA,primary,secondary,NA,NA,NA,NA,NA,QD-1NODE-WAIT,yes,RQ1
+S14,Concurrent VACUUM (PG),exploratory-optional,primary,secondary,NA,NA,NA,NA,NA,primary,secondary,primary,NA,NA,NA,secondary,PG-AUTOCOMMIT,no,RQ3

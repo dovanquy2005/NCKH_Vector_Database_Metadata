@@ -1,0 +1,2 @@
+{"op_id": 3, "kind": "GET", "key": 1, "status": "OK", "admissible": [[1, 1], [2, 2]], "strict_admissible": [[1, 1], [2, 2]], "reference_admissible": null, "forced_writes": [2], "note": "op 3 doc song song voi op 2 va thay (2,2) -> ep op 2 phai co tac dong (forced_writes=[2])."}
+{"op_id": 4, "kind": "GET", "key": 1, "status": "OK", "admissible": [[2, 2]], "strict_admissible": [[2, 2]], "reference_admissible": null, "note": "op 3 < op 4 va op 3 da ep op 2 -> op 2 vao Must_read(op 4) -> op 4 khong duoc lui ve [1,1], chi con [[2,2]]."}

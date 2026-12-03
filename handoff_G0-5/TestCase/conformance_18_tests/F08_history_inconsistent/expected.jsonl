@@ -1,0 +1,1 @@
+{"op_id": 2, "kind": "GET", "key": 1, "status": "HISTORY_INCONSISTENT", "admissible": [], "strict_admissible": [], "reference_admissible": null, "note": "UPDATE_META co rowcount=1 tren khoa rong (null) -> vi pham tien dieu kien -> S_adm rong -> HISTORY_INCONSISTENT."}

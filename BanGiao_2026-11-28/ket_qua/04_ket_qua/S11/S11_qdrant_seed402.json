@@ -1,0 +1,83 @@
+{
+ "scenario": "S11",
+ "system": "qdrant",
+ "seed": 402,
+ "runs": [
+  {
+   "member": "S2",
+   "contract": "QD-1NODE-WAIT",
+   "run_dir": "results/raw/scenarios/S11/r20261127T072611_51176a",
+   "valid_run": true,
+   "counts": {
+    "GET:OK": 353,
+    "UPDATE_META:OK": 16,
+    "UPDATE_VECTOR:OK": 17,
+    "UPSERT:OK": 37
+   }
+  },
+  {
+   "member": "S4",
+   "contract": "QD-1NODE-WAIT",
+   "run_dir": "results/raw/scenarios/S11/r20261127T072612_bb86be",
+   "valid_run": true,
+   "counts": {
+    "DELETE:OK": 10,
+    "GET:OK": 20,
+    "SEARCH:OK": 40,
+    "UPDATE_META:OK": 10,
+    "UPSERT:OK": 200
+   }
+  },
+  {
+   "member": "S6",
+   "contract": "QD-1NODE-WAIT",
+   "run_dir": "results/raw/scenarios/S11/r20261127T072613_383273",
+   "valid_run": true,
+   "counts": {
+    "GET:OK": 400,
+    "UPDATE_META:OK": 10,
+    "UPDATE_VECTOR:OK": 10,
+    "UPSERT:OK": 30
+   }
+  },
+  {
+   "member": "S2",
+   "contract": "QD-1NODE-NOWAIT",
+   "run_dir": "results/raw/scenarios/S11/r20261127T072615_f6a6bf",
+   "valid_run": true,
+   "counts": {
+    "GET:OK": 353,
+    "UPDATE_META:ACK": 16,
+    "UPDATE_VECTOR:ACK": 17,
+    "UPSERT:ACK": 17,
+    "UPSERT:OK": 20
+   }
+  },
+  {
+   "member": "S4",
+   "contract": "QD-1NODE-NOWAIT",
+   "run_dir": "results/raw/scenarios/S11/r20261127T072616_b5588d",
+   "valid_run": true,
+   "counts": {
+    "DELETE:ACK": 10,
+    "GET:OK": 20,
+    "SEARCH:OK": 40,
+    "UPDATE_META:ACK": 10,
+    "UPSERT:OK": 200
+   }
+  },
+  {
+   "member": "S6",
+   "contract": "QD-1NODE-NOWAIT",
+   "run_dir": "results/raw/scenarios/S11/r20261127T072618_8c6271",
+   "valid_run": true,
+   "counts": {
+    "GET:OK": 400,
+    "UPDATE_META:ACK": 10,
+    "UPDATE_VECTOR:ACK": 10,
+    "UPSERT:ACK": 10,
+    "UPSERT:OK": 20
+   }
+  }
+ ]
+}

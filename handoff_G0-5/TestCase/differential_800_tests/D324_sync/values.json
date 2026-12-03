@@ -1,0 +1,1 @@
+{"dim": 2, "vectors": {"2": [0.799945567785, 0.60007256943], "4": [0.799899654525, 0.600133770663]}, "meta": {"2": {"category": "books", "brand": "Delta", "price": 150, "is_active": true, "batch_id": 0, "m_wid": 2}, "4": {"category": "games", "brand": "Alpha", "price": 25, "is_active": false, "batch_id": 0, "m_wid": 4}}, "queries": {"1": [1.0, 0.0], "2": [1.0, 0.0]}}

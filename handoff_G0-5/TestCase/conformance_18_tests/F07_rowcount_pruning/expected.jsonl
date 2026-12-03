@@ -1,0 +1,1 @@
+{"op_id": 3, "kind": "GET", "key": 1, "status": "OK", "admissible": [[1, 2]], "strict_admissible": [[1, 2]], "reference_admissible": null, "note": "op 1 va op 2 song song nhung op 2 co rowcount=1 (bat buoc khoa dang ton tai) -> loai thu tu [2,1], chi giu [1,2] -> [1,2]."}

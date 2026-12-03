@@ -1,0 +1,22 @@
+{
+ "history_id": "r20261127T072613_383273",
+ "contract_id": "QD-1NODE-WAIT",
+ "checker_version": "0.1.0",
+ "backend": "PROTOTYPE(specs/executable/semantics.py)",
+ "observations": 400,
+ "verdicts": {
+  "P0:PASS": 384,
+  "P2-APP:APP-INVARIANT": 16
+ },
+ "permitted_anomalies": 0,
+ "history_level": [
+  {
+   "property_id": "P8",
+   "verdict": "PASS",
+   "reason_code": "per_key_linearizable",
+   "porcupine_verdict": "Ok",
+   "brute_force_verdict": "LINEARIZABLE"
+  }
+ ],
+ "seconds": 0.19
+}

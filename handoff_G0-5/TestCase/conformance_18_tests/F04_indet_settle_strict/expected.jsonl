@@ -1,0 +1,2 @@
+{"op_id": 4, "kind": "GET", "key": 1, "status": "OK", "admissible": [[1, 1], [2, 2]], "strict_admissible": [[1, 1]], "reference_admissible": null, "note": "op 2 la INDET trong May -> admissible gom [1,1],[2,2]; bo INDET thi strict_admissible chi con [1,1]."}
+{"op_id": 5, "kind": "GET", "key": 1, "status": "OK", "admissible": [[3, 3]], "strict_admissible": [[3, 3]], "reference_admissible": null, "note": "settle_ns(2)=40 < inv(3)=50 -> canh thu tu 2 ->o 3 -> du op 2 co tac dong cung phai truoc op 3 -> chi con [3,3]."}

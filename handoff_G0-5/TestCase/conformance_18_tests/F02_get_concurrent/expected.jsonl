@@ -1,0 +1,1 @@
+{"op_id": 3, "kind": "GET", "key": 1, "status": "OK", "admissible": [[1, 1], [2, 2]], "strict_admissible": [[1, 1], [2, 2]], "reference_admissible": null, "note": "op 1 xong truoc 40 (Must={1}), op 2 song song 30..60 (May={1,2}) -> hop le [1,1] va [2,2]."}

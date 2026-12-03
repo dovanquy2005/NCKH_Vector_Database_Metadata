@@ -1,0 +1,18 @@
+property,primary_scenarios,contract_PG_AUTOCOMMIT,contract_QD_WAIT,contract_QD_NOWAIT,reference_model_A_B,prototype_backend,checker_support,porcupine_support,known_limitations,validation_status
+W1,S3;S12,V,R,R,n/a (checker-only),n/a,implemented (duplicate ids),no,,dev: sim_v2 duplicate_result 10/10 at target
+W2,S3;S12,V,R,R,n/a (checker-only),n/a,implemented (|R|>K),no,no dedicated mutant,dev: unit-level only
+W3,S3;S12,R,R,R,n/a (checker-only),n/a,implemented (score vs recomputed distance; Qdrant similarity converted),no,checker bug found and fixed (QA-003),dev: sim_v2 wrong_score 10/10; async legal 10/10 accepted after fix
+W4,S3;S12,V(c),V(c),V(c),n/a (checker-only),n/a,implemented (exact order within tau),no,,dev: sim_v2 wrong_ranking 10/10
+P0,S2;S4;S5;S8;S11,V,V(c),V(c),NOT IMPLEMENTED (G0-5),yes (S_adm + Must_read),implemented,single-key part via P8,misses late-evidence / read-induced exclusion (by design; P8 covers),dev: stale_get 10/10; S8 PASS-COND 12 real; real runs 0 violations
+P1a,S1,V,NA,NA,n/a,n/a,implemented (GET_DUAL get vs search),no,checker false positive found and fixed (search part carries only m_wid),real S1: 60/60 PASS
+P1b,S1;S4;S8;S11,V,V(c),V(c),NOT IMPLEMENTED,yes,implemented (precedence charge),single-key part via P8,,dev: realtime_precedence charged P6 by gate order (documented)
+P1c,S5,V,R,R,NOT IMPLEMENTED,yes,implemented,single-key part via P8,,real S5: 0 transient absences
+P2,S2;S5;S6;S8;S11,V,R,R,NOT IMPLEMENTED,yes,implemented (torn pair),single-key part via P8,,dev: torn_pair 10/10; real S6 Case A 0
+P2-APP,S6;S11,application,application,application,NOT IMPLEMENTED,yes (group_atomic),implemented (APP-INVARIANT never attributed to DBMS),no,,real S6: 18 APP-INVARIANT matching manual count 18
+P3,S3;S4;S11;S12;S13;S14,V,V(c),V(c),NOT IMPLEMENTED,yes (PossElig),implemented (weak+strong),no,SEARCH adm without Must_read (weaker; sound),dev: unexpected_ineligible 10/10; attribution cases 3-4
+P4,S3;S12,V(c),V(c),R,NOT IMPLEMENTED,yes (MustIn+n_min),implemented; ANN -> ANN-MISS/SHORTFALL,no,recall only when all S_adm singletons (QA-001),dev: missing_expected 10/10; real S12 0 violations / 800 ANN outcomes
+P5,S4;S11;S14,V,V(c),NG staleness / V(c) ordering,NOT IMPLEMENTED,yes,implemented,single-key part via P8,label-parsing bug for mixed NG/V(c) cells found and fixed,dev: deletion_resurrection 10/10
+P6,S2;S5;S8;S11,V,V,V,n/a (checker decode),n/a,implemented (bit-exact PG / tol Qdrant; m_wid provenance; payload),no,,dev: fabricated_vector 10/10; real runs 0 undecodable
+P7a,S2;S11,V,V(c),NG,NOT IMPLEMENTED,via P0,implemented (P0 failure with own missing write),via P8,,dev: stale_get 5/10 charged P7a
+P7b,S2;S11,V,V(c),R,n/a (checker),n/a,implemented (single-writer keys),no,subsumed by P0 under sync contract,dev: session_backwards detected (P7a/P0/P7b)
+P8,S2;S5;S8;S11,V,V(c),NA,n/a (history level),n/a,history-level verdict (Porcupine + brute force),yes,unsupported ops excluded; INDET w/o settle extended,sim v1 600/600 brute==Porcupine; real 10/10 PASS; regression 6/6

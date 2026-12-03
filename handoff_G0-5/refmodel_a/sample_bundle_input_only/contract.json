@@ -1,0 +1,6 @@
+{
+  "contract_id": "PG-AUTOCOMMIT",
+  "semantics": "sync_linearizable",
+  "tau": 0.0002,
+  "tau_score": 0.0001
+}

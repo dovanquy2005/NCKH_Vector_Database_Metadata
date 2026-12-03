@@ -1,0 +1,15 @@
+{
+  "dim": 2,
+  "vectors": {},
+  "meta": {
+    "1": {
+      "category": "books",
+      "brand": "Alpha",
+      "price": 100,
+      "is_active": true,
+      "batch_id": 0,
+      "m_wid": 1
+    }
+  },
+  "queries": {}
+}
