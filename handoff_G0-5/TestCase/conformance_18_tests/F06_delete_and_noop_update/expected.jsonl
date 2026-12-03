@@ -1,0 +1,1 @@
+{"op_id": 4, "kind": "GET", "key": 1, "status": "OK", "admissible": [null], "strict_admissible": [null], "reference_admissible": null, "note": "UPSERT(1)->(1,1), DELETE(2)->null, UPDATE_META(3,rc=0) tren null la no-op -> chi con [null]."}

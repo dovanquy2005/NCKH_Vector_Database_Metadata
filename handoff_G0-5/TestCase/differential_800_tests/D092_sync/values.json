@@ -1,0 +1,1 @@
+{"dim": 2, "vectors": {"3": [0.800116804647, 0.59984422888]}, "meta": {"2": {"category": "music", "brand": "Alpha", "price": 150, "is_active": false, "batch_id": 0, "m_wid": 2}, "5": {"category": "music", "brand": "Gamma", "price": 150, "is_active": true, "batch_id": 0, "m_wid": 5}}, "queries": {"1": [1.0, 0.0], "2": [1.0, 0.0]}}

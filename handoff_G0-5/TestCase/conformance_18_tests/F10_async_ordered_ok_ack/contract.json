@@ -1,0 +1,6 @@
+{
+  "contract_id": "QD-ASYNC-WAITF",
+  "semantics": "async_ordered",
+  "tau": 0.0002,
+  "tau_score": 0.0001
+}

@@ -1,0 +1,3 @@
+{"run_id":"f01","config_hash":"c","seed":1,"scenario_id":"F01","contract_id":"PG-AUTOCOMMIT","op_id":1,"client_id":0,"session_id":"s0","type":"UPSERT","key":1,"wid":1,"inv_ns":10,"resp_ns":20,"status":"OK","rowcount":1,"inputs":{}}
+{"run_id":"f01","config_hash":"c","seed":1,"scenario_id":"F01","contract_id":"PG-AUTOCOMMIT","op_id":2,"client_id":0,"session_id":"s0","type":"UPSERT","key":1,"wid":2,"inv_ns":30,"resp_ns":60,"status":"OK","rowcount":1,"inputs":{}}
+{"run_id":"f01","config_hash":"c","seed":1,"scenario_id":"F01","contract_id":"PG-AUTOCOMMIT","op_id":3,"client_id":1,"session_id":"s1","type":"GET","key":1,"inv_ns":40,"resp_ns":50,"status":"OK","inputs":{}}

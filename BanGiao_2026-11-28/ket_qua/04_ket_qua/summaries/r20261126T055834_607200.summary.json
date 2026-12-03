@@ -1,0 +1,23 @@
+{
+ "history_id": "r20261126T055834_607200",
+ "contract_id": "PG-AUTOCOMMIT",
+ "checker_version": "0.1.0",
+ "backend": "PROTOTYPE(specs/executable/semantics.py)",
+ "observations": 400,
+ "verdicts": {
+  "P0:PASS": 382,
+  "P2-APP:APP-INVARIANT": 18
+ },
+ "permitted_anomalies": 0,
+ "permitted_by_property": {},
+ "history_level": [
+  {
+   "property_id": "P8",
+   "verdict": "PASS",
+   "reason_code": "per_key_linearizable",
+   "porcupine_verdict": "NOT_RUN(toolchain)",
+   "brute_force_verdict": "LINEARIZABLE"
+  }
+ ],
+ "seconds": 0.04
+}

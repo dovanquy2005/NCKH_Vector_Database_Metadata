@@ -1,0 +1,433 @@
+[
+ {
+  "run_id": "r20261126T043858_bea5b9",
+  "scenario": "S1",
+  "seed": 401,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 400,
+  "verdicts": {
+   "P0:PASS": 120,
+   "P3:PASS": 60,
+   "P1a:PASS": 60
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T043900_5511c8",
+  "scenario": "S2",
+  "seed": 401,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 423,
+  "verdicts": {
+   "P0:PASS": 353
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T043901_d80ac9",
+  "scenario": "S4",
+  "seed": 401,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 280,
+  "verdicts": {
+   "P0:PASS": 20,
+   "P3:PASS": 40
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T043903_9480c5",
+  "scenario": "S6",
+  "seed": 401,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 450,
+  "verdicts": {
+   "P0:PASS": 382,
+   "P2-APP:APP-INVARIANT": 18
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T043905_76c116",
+  "scenario": "S8",
+  "seed": 401,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 112,
+  "verdicts": {
+   "P0:PASS-COND": 12,
+   "P0:PASS": 60
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T043916_fd1b8f",
+  "scenario": "S12",
+  "seed": 401,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 10800,
+  "verdicts": {
+   "P3:PASS": 200,
+   "P4:ANN-MISS": 600,
+   "P4:ANN-SHORTFALL": 200
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055824_78a4df",
+  "scenario": "S3",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 800,
+  "verdicts": {
+   "P3:PASS": 180
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055826_61c5c3",
+  "scenario": "S5",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 420,
+  "verdicts": {
+   "P0:PASS": 210
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055828_f6a135",
+  "scenario": "S2",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 423,
+  "verdicts": {
+   "P0:PASS": 353
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055829_434b13",
+  "scenario": "S4",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 280,
+  "verdicts": {
+   "P0:PASS": 20,
+   "P3:PASS": 40
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055830_5c57ac",
+  "scenario": "S6",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "read committed",
+  "valid_run": true,
+  "records": 450,
+  "verdicts": {
+   "P0:PASS": 382,
+   "P2-APP:APP-INVARIANT": 18
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055832_75096a",
+  "scenario": "S2",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "repeatable read",
+  "valid_run": true,
+  "records": 423,
+  "verdicts": {
+   "P0:PASS": 353
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055833_6b7bda",
+  "scenario": "S4",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "repeatable read",
+  "valid_run": true,
+  "records": 280,
+  "verdicts": {
+   "P0:PASS": 20,
+   "P3:PASS": 40
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055834_607200",
+  "scenario": "S6",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "repeatable read",
+  "valid_run": true,
+  "records": 450,
+  "verdicts": {
+   "P0:PASS": 382,
+   "P2-APP:APP-INVARIANT": 18
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055836_ec24af",
+  "scenario": "S2",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "serializable",
+  "valid_run": true,
+  "records": 423,
+  "verdicts": {
+   "P0:PASS": 353
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055837_10ef36",
+  "scenario": "S4",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "serializable",
+  "valid_run": true,
+  "records": 280,
+  "verdicts": {
+   "P0:PASS": 20,
+   "P3:PASS": 40
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261126T055838_3b1b1c",
+  "scenario": "S6",
+  "seed": 402,
+  "system": "postgresql+pgvector",
+  "contract": "PG-AUTOCOMMIT",
+  "isolation": "serializable",
+  "valid_run": true,
+  "records": 450,
+  "verdicts": {
+   "P0:PASS": 383,
+   "P2-APP:APP-INVARIANT": 17
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261127T072611_51176a",
+  "scenario": "S2",
+  "seed": 402,
+  "system": "qdrant",
+  "contract": "QD-1NODE-WAIT",
+  "isolation": null,
+  "valid_run": true,
+  "records": 423,
+  "verdicts": {
+   "P0:PASS": 353
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261127T072612_bb86be",
+  "scenario": "S4",
+  "seed": 402,
+  "system": "qdrant",
+  "contract": "QD-1NODE-WAIT",
+  "isolation": null,
+  "valid_run": true,
+  "records": 280,
+  "verdicts": {
+   "P0:PASS": 20,
+   "P3:PASS": 40
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261127T072613_383273",
+  "scenario": "S6",
+  "seed": 402,
+  "system": "qdrant",
+  "contract": "QD-1NODE-WAIT",
+  "isolation": null,
+  "valid_run": true,
+  "records": 450,
+  "verdicts": {
+   "P0:PASS": 384,
+   "P2-APP:APP-INVARIANT": 16
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "PASS"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261127T072615_f6a6bf",
+  "scenario": "S2",
+  "seed": 402,
+  "system": "qdrant",
+  "contract": "QD-1NODE-NOWAIT",
+  "isolation": null,
+  "valid_run": true,
+  "records": 423,
+  "verdicts": {
+   "P0:PASS": 353
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "N/A"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261127T072616_b5588d",
+  "scenario": "S4",
+  "seed": 402,
+  "system": "qdrant",
+  "contract": "QD-1NODE-NOWAIT",
+  "isolation": null,
+  "valid_run": true,
+  "records": 280,
+  "verdicts": {
+   "P0:PASS": 20,
+   "P3:PASS": 40
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "N/A"
+  ],
+  "violations": 0
+ },
+ {
+  "run_id": "r20261127T072618_8c6271",
+  "scenario": "S6",
+  "seed": 402,
+  "system": "qdrant",
+  "contract": "QD-1NODE-NOWAIT",
+  "isolation": null,
+  "valid_run": true,
+  "records": 450,
+  "verdicts": {
+   "P0:PASS": 390,
+   "P2-APP:APP-INVARIANT": 10
+  },
+  "permitted_anomalies": 0,
+  "p8": [
+   "N/A"
+  ],
+  "violations": 0
+ }
+]

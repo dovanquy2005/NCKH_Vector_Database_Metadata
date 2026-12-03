@@ -1,0 +1,1 @@
+{"op_id": 3, "kind": "GET", "key": 1, "status": "OK", "admissible": [[1, 1]], "strict_admissible": [[1, 1]], "reference_admissible": null, "note": "op 2 co status=FAIL -> bi loai khoi W_k (khong co tac dong) -> chi co [1,1]."}

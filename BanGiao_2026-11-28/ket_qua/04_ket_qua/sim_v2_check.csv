@@ -1,0 +1,181 @@
+bundle,seed,contract,legal_by_construction,operator,guaranteed_illegal,affected_property,status,obs_violations,p8,p8_brute,p8_porcupine,app_invariant,ann_miss,pass_cond,permitted
+sync-900-0,900,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-901-0,901,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,3,0,0
+sync-902-0,902,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-903-0,903,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,3,0,2,0
+sync-904-0,904,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-905-0,905,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,2,0
+sync-906-0,906,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-907-0,907,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,2,0
+sync-908-0,908,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-909-0,909,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,6,0,0
+sync-910-0,910,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,1,0,0,0
+sync-911-0,911,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-912-0,912,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,2,0,0,0
+sync-913-0,913,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,4,5,0
+sync-914-0,914,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-915-0,915,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,4,0,0
+sync-916-0,916,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,4,0,0
+sync-917-0,917,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-918-0,918,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,1,0
+sync-919-0,919,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-920-0,920,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-921-0,921,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-922-0,922,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,1,0,0
+sync-923-0,923,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-924-0,924,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-925-0,925,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,2,0,0,0
+sync-926-0,926,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,6,0,0
+sync-927-0,927,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-928-0,928,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-929-0,929,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-930-0,930,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,1,0,0
+sync-931-0,931,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-932-0,932,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-933-0,933,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,4,0,0
+sync-934-0,934,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,8,0,0
+sync-935-0,935,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-936-0,936,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,10,0,0
+sync-937-0,937,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,2,0,0
+sync-938-0,938,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+sync-939-0,939,PG-AUTOCOMMIT,True,,,,CORRECT_ACCEPT,{},PASS,LINEARIZABLE,Ok,0,0,0,0
+async-900-1,900,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-901-1,901,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-902-1,902,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-903-1,903,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-904-1,904,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-905-1,905,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-906-1,906,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-907-1,907,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,1
+async-908-1,908,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+async-909-1,909,QD-1NODE-NOWAIT,True,,,,CORRECT_ACCEPT,{},N/A,,,0,0,0,0
+mut-missing_expected-sync-900-0-op18,900,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-missing_expected-sync-902-0-op14,902,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-missing_expected-sync-904-0-op22,904,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-missing_expected-sync-905-0-op21,905,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,2,0
+mut-missing_expected-sync-909-0-op20,909,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,6,0,0
+mut-missing_expected-sync-910-0-op20,910,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,1,0,0,0
+mut-missing_expected-sync-911-0-op22,911,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-missing_expected-sync-914-0-op13,914,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-missing_expected-sync-915-0-op19,915,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,4,0,0
+mut-missing_expected-sync-917-0-op22,917,PG-AUTOCOMMIT,False,missing_expected,True,P4,DETECTED_AT_TARGET,"{""P4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-unexpected_ineligible-sync-900-0-op26,900,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,1,0,0
+mut-unexpected_ineligible-sync-901-0-op7,901,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,3,0,0
+mut-unexpected_ineligible-sync-902-0-op20,902,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-unexpected_ineligible-sync-903-0-op20,903,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,3,0,2,0
+mut-unexpected_ineligible-sync-904-0-op14,904,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-unexpected_ineligible-sync-905-0-op25,905,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,2,0
+mut-unexpected_ineligible-sync-906-0-op9,906,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-unexpected_ineligible-sync-908-0-op22,908,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-unexpected_ineligible-sync-909-0-op23,909,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,6,0,0
+mut-unexpected_ineligible-sync-910-0-op20,910,PG-AUTOCOMMIT,False,unexpected_ineligible,True,P3,DETECTED_AT_TARGET,"{""P3:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,1,0,0,0
+mut-stale_get-sync-901-0-op22,901,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,3,0,0
+mut-stale_get-sync-902-0-op12,902,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-stale_get-sync-903-0-op27,903,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,3,0,2,0
+mut-stale_get-sync-905-0-op19,905,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,2,0
+mut-stale_get-sync-907-0-op33,907,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,2,0
+mut-stale_get-sync-908-0-op23,908,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-stale_get-sync-909-0-op19,909,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,6,0,0
+mut-stale_get-sync-910-0-op22,910,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,1,0,0,0
+mut-stale_get-sync-911-0-op45,911,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-stale_get-sync-912-0-op20,912,PG-AUTOCOMMIT,False,stale_get,True,P0,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,2,0,0,0
+mut-torn_pair-sync-900-0-op25,900,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-torn_pair-sync-901-0-op31,901,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,3,0,0
+mut-torn_pair-sync-903-0-op28,903,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,3,0,2,0
+mut-torn_pair-sync-906-0-op3,906,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-torn_pair-sync-915-0-op5,915,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,4,0,0
+mut-torn_pair-sync-918-0-op24,918,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,1,0
+mut-torn_pair-sync-921-0-op12,921,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-torn_pair-sync-931-0-op7,931,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-torn_pair-sync-932-0-op26,932,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-torn_pair-sim-900-2-op6,900,PG-AUTOCOMMIT,False,torn_pair,True,P2,DETECTED_AT_TARGET,"{""P2:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,5,0,0
+mut-duplicate_result-sync-900-0-op9,900,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-duplicate_result-sync-901-0-op21,901,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,3,0,0
+mut-duplicate_result-sync-902-0-op20,902,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-duplicate_result-sync-903-0-op30,903,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,3,0,2,0
+mut-duplicate_result-sync-904-0-op14,904,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-duplicate_result-sync-905-0-op25,905,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,2,0
+mut-duplicate_result-sync-906-0-op15,906,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-duplicate_result-sync-907-0-op17,907,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,2,0
+mut-duplicate_result-sync-908-0-op6,908,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-duplicate_result-sync-909-0-op38,909,PG-AUTOCOMMIT,False,duplicate_result,True,W1,DETECTED_AT_TARGET,"{""W1:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,5,0,0
+mut-wrong_ranking-sync-900-0-op9,900,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-wrong_ranking-sync-901-0-op26,901,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,3,0,0
+mut-wrong_ranking-sync-902-0-op19,902,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-wrong_ranking-sync-903-0-op30,903,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,3,0,2,0
+mut-wrong_ranking-sync-904-0-op12,904,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-wrong_ranking-sync-905-0-op21,905,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,2,0
+mut-wrong_ranking-sync-906-0-op12,906,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-wrong_ranking-sync-907-0-op27,907,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,2,2,0
+mut-wrong_ranking-sync-908-0-op6,908,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-wrong_ranking-sync-909-0-op34,909,PG-AUTOCOMMIT,False,wrong_ranking,True,W4,DETECTED_AT_TARGET,"{""W4:VIOLATION-V"": 1}",PASS,LINEARIZABLE,Ok,0,6,0,0
+mut-deletion_resurrection-sync-905-0-op22,905,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,2,0
+mut-deletion_resurrection-sync-906-0-op30,906,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-deletion_resurrection-sync-908-0-op16,908,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-deletion_resurrection-sync-910-0-op33,910,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,1,0,0,0
+mut-deletion_resurrection-sync-917-0-op26,917,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-deletion_resurrection-sync-919-0-op26,919,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-deletion_resurrection-sync-932-0-op38,932,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-deletion_resurrection-sync-934-0-op37,934,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,8,0,0
+mut-deletion_resurrection-sync-935-0-op13,935,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-deletion_resurrection-sync-905-0-op18,905,PG-AUTOCOMMIT,False,deletion_resurrection,True,P5,DETECTED_AT_TARGET,"{""P5:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,2,0
+mut-session_backwards-sync-900-0-op34,900,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-session_backwards-sync-901-0-op24,901,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,3,0,0
+mut-session_backwards-sync-902-0-op16,902,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-session_backwards-sync-903-0-op35,903,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,3,0,1,0
+mut-session_backwards-sync-907-0-op35,907,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,2,0
+mut-session_backwards-sync-908-0-op21,908,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1, ""P7b:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-session_backwards-sync-911-0-op40,911,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-session_backwards-sync-912-0-op24,912,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P0:VIOLATION-V"": 1, ""P7b:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,2,0,0,0
+mut-session_backwards-sync-913-0-op42,913,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,4,5,0
+mut-session_backwards-sync-914-0-op22,914,PG-AUTOCOMMIT,False,session_backwards,True,P7b,DETECTED_AT_TARGET,"{""P7a:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-flip_rowcount-sync-900-0-op23,900,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:VIOLATION-V"": 1, ""P0:HISTORY-INCONSISTENT"": 4}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-flip_rowcount-sync-901-0-op13,901,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:VIOLATION-V"": 1, ""P0:HISTORY-INCONSISTENT"": 4, ""P3:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,3,0,0
+mut-flip_rowcount-sync-902-0-op11,902,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,{},VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-flip_rowcount-sync-903-0-op19,903,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:HISTORY-INCONSISTENT"": 3, ""P3:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,3,0,0,0
+mut-flip_rowcount-sync-904-0-op7,904,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P3:VIOLATION-V"": 3, ""P4:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-flip_rowcount-sync-905-0-op5,905,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:HISTORY-INCONSISTENT"": 4, ""P3:VIOLATION-V"": 3, ""P4:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-flip_rowcount-sync-906-0-op10,906,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P3:VIOLATION-V"": 2, ""P0:HISTORY-INCONSISTENT"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-flip_rowcount-sync-907-0-op12,907,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:HISTORY-INCONSISTENT"": 2, ""P3:VIOLATION-V"": 4, ""P4:VIOLATION-V"": 3}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,2,0
+mut-flip_rowcount-sync-908-0-op10,908,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:HISTORY-INCONSISTENT"": 4}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-flip_rowcount-sync-909-0-op6,909,PG-AUTOCOMMIT,False,flip_rowcount,True,P8,DETECTED_HISTORY_LEVEL,{},VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,6,0,0
+mut-realtime_precedence-sync-900-0-op16,900,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-realtime_precedence-sync-901-0-op23,901,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,3,0,0
+mut-realtime_precedence-sync-903-0-op4,903,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,3,0,2,0
+mut-realtime_precedence-sync-905-0-op13,905,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,2,0
+mut-realtime_precedence-sync-906-0-op14,906,PG-AUTOCOMMIT,False,realtime_precedence,True,P1b,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-realtime_precedence-sync-909-0-op5,909,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,6,0,0
+mut-realtime_precedence-sync-910-0-op6,910,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,1,0,0,0
+mut-realtime_precedence-sync-911-0-op33,911,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-realtime_precedence-sync-912-0-op14,912,PG-AUTOCOMMIT,False,realtime_precedence,True,P1b,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,2,0,0,0
+mut-realtime_precedence-sync-913-0-op30,913,PG-AUTOCOMMIT,False,realtime_precedence,True,P0,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,4,4,0
+mut-late_evidence-sync-907-0-op26,907,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:VIOLATION-V"": 1, ""P3:VIOLATION-V"": 3, ""P4:VIOLATION-V"": 3, ""P0:HISTORY-INCONSISTENT"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,1,0
+mut-late_evidence-sync-913-0-op32,913,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:HISTORY-INCONSISTENT"": 2, ""P3:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,3,5,0
+mut-late_evidence-sync-925-0-op31,925,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P7a:VIOLATION-V"": 1, ""P3:VIOLATION-V"": 2}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,2,0,0,0
+mut-late_evidence-sync-933-0-op26,933,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P3:VIOLATION-V"": 3}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,4,0,0
+mut-late_evidence-sync-938-0-op29,938,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P4:VIOLATION-V"": 1, ""P0:HISTORY-INCONSISTENT"": 3}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,0,0,0
+mut-late_evidence-sync-925-0-op16,925,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,{},VIOLATION-V,NOT_LINEARIZABLE,Illegal,2,0,1,0
+mut-late_evidence-sim-904-2-op17,904,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:HISTORY-INCONSISTENT"": 2}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,1,0,0
+mut-late_evidence-sim-920-2-op17,920,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,{},VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,4,0,0
+mut-late_evidence-sim-924-2-op36,924,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P3:VIOLATION-V"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,2,1,0,0
+mut-late_evidence-sim-937-2-op16,937,PG-AUTOCOMMIT,False,late_evidence,True,P8,DETECTED_HISTORY_LEVEL,"{""P0:HISTORY-INCONSISTENT"": 1}",VIOLATION-V,NOT_LINEARIZABLE,Illegal,0,2,0,0
+mut-wrong_score-sync-900-0-op26,900,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-wrong_score-sync-901-0-op10,901,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,3,0,0
+mut-wrong_score-sync-902-0-op19,902,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-wrong_score-sync-903-0-op12,903,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,3,0,2,0
+mut-wrong_score-sync-904-0-op6,904,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-wrong_score-sync-905-0-op25,905,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,0,2,0
+mut-wrong_score-sync-906-0-op28,906,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,2,0,0
+mut-wrong_score-sync-907-0-op17,907,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,2,2,0
+mut-wrong_score-sync-908-0-op6,908,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,0,0,0
+mut-wrong_score-sync-909-0-op34,909,PG-AUTOCOMMIT,False,wrong_score,True,W3,DETECTED_AT_TARGET,"{""W3:VIOLATION-R"": 1}",PASS,LINEARIZABLE,Ok,0,6,0,0
+mut-fabricated_vector-sync-900-0-op35,900,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,2,0,0
+mut-fabricated_vector-sync-901-0-op23,901,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,3,0,0
+mut-fabricated_vector-sync-902-0-op16,902,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,0,0,0
+mut-fabricated_vector-sync-903-0-op4,903,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,3,0,2,0
+mut-fabricated_vector-sync-904-0-op18,904,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,0,0,0
+mut-fabricated_vector-sync-905-0-op32,905,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,0,2,0
+mut-fabricated_vector-sync-906-0-op6,906,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,2,0,0
+mut-fabricated_vector-sync-907-0-op31,907,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,2,2,0
+mut-fabricated_vector-sync-908-0-op12,908,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,0,0,0
+mut-fabricated_vector-sync-909-0-op13,909,PG-AUTOCOMMIT,False,fabricated_vector,True,P6,DETECTED_AT_TARGET,"{""P6:VIOLATION-V"": 1}",NOT-OBSERVABLE,,,0,6,0,0

@@ -1,0 +1,1 @@
+{"op_id": 3, "kind": "GET", "key": 1, "status": "OK", "admissible": [[1, 1], [2, 2]], "strict_admissible": [[1, 1], [2, 2]], "reference_admissible": [[2, 2]], "note": "op 1 la OK (Must={1}), op 2 la ACK (May={1,2}), 1 =>f 2 -> admissible [[1,1],[2,2]]; reference_admissible [[2,2]]."}
