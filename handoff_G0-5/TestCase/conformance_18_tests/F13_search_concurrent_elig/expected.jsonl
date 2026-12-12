@@ -1,1 +1,0 @@
-{"op_id": 4, "kind": "SEARCH", "status": "OK", "poss_elig": [1, 2], "def_elig": [1], "must_in": [], "n_min": 1, "note": "k1 DefElig (d=0.2); k2 dang doi music->books song song nen PossElig nhung khong DefElig (d_min=0.0 <= 0.2+tau) -> voi k=1, k1 co 1 doi thu => must_in=[], n_min=1."}

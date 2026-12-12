@@ -1,1 +1,0 @@
-{"op_id": 4, "kind": "GET", "key": 1, "status": "OK", "admissible": [[2, 2]], "strict_admissible": [[2, 2]], "reference_admissible": null, "note": "op 3 la retry cua op 2, dung chung wid=2 va da OK -> du op 2 co an hay khong, trang thai cuoi van la [[2,2]]."}

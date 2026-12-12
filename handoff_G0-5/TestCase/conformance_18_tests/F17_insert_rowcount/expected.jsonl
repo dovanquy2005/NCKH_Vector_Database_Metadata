@@ -1,1 +1,0 @@
-{"op_id": 3, "kind": "GET", "key": 1, "status": "OK", "admissible": [[1, 1]], "strict_admissible": [[1, 1]], "reference_admissible": null, "note": "INSERT(1, rc=1) tao (1,1); INSERT(2, rc=0) tren khoa da ton tai khong doi trang thai -> chi con [[1,1]]."}

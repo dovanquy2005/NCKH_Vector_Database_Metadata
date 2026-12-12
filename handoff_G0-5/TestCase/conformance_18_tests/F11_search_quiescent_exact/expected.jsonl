@@ -1,1 +1,0 @@
-{"op_id": 4, "kind": "SEARCH", "status": "OK", "poss_elig": [1, 2, 3], "def_elig": [1, 2, 3], "must_in": [1, 2], "n_min": 2, "note": "Khoang cach toi [1,0]: k1=0.0, k2=0.2, k3=0.4. k=2 -> must_in=[1,2], n_min=2."}

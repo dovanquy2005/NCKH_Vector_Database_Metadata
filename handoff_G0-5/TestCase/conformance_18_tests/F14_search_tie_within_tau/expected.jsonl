@@ -1,1 +1,0 @@
-{"op_id": 4, "kind": "SEARCH", "status": "OK", "poss_elig": [1, 2, 3], "def_elig": [1, 2, 3], "must_in": [], "n_min": 1, "note": "d(k1)=0.1999, d(k2)=0.2000 chenh nhau 0.0001 <= tau=0.0002 (hoa o bien k=1) -> khong khoa nao chac chan top-1 => must_in=[], n_min=1."}

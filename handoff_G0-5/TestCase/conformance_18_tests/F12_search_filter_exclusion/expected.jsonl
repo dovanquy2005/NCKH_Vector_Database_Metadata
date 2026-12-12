@@ -1,1 +1,0 @@
-{"op_id": 4, "kind": "SEARCH", "status": "OK", "poss_elig": [2, 3], "def_elig": [2, 3], "must_in": [2, 3], "n_min": 2, "note": "k1 gan nhat nhung category=music (khong khop loc) -> loai k1; poss_elig=def_elig=must_in=[2,3], n_min=2."}

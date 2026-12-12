@@ -1,1 +1,0 @@
-{"op_id": 5, "kind": "SEARCH", "status": "OK", "poss_elig": [3, 4], "def_elig": [3, 4], "must_in": [3, 4], "n_min": 2, "note": "k1 bi loai do NOT(brand=Beta); k2 bi loai do price=200 > 150; chi k3 va k4 (bien price=50) khop -> poss=def=must_in=[3,4], n_min=2."}

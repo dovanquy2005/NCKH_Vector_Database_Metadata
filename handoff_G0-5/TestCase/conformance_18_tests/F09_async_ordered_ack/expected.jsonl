@@ -1,1 +1,0 @@
-{"op_id": 3, "kind": "GET", "key": 1, "status": "OK", "admissible": [null, [1, 1], [2, 2]], "strict_admissible": [null, [1, 1], [2, 2]], "reference_admissible": [[2, 2]], "note": "async_ordered: ACK khong vao Must, opid 1<2 => 1 =>f 2 -> D in {empty, {1}, {1,2}} -> null, [1,1], [2,2]. reference_admissible coi ACK nhu OK -> [[2,2]]."}
