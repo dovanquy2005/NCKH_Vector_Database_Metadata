@@ -32,7 +32,7 @@ dev = [
 ]
 
 [project.scripts]
-vdb-verify = "vdb_verifier.runner.cli:app"
+vdb-verify = "vdb_verifier.runner.campaign:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vdb_verifier"]

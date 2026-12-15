@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bức tranh Tổng thể Quy trình Kiểm chứng Vector DBMS</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1520px;
+    background: #F1F5F9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #0F172A;
+    padding: 24px;
+  }
+  .canvas {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1.5px solid #CBD5E1;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+  .banner {
+    background: linear-gradient(135deg, #0F2544 0%, #1B365D 60%, #244B7A 100%);
+    color: #FFFFFF;
+    padding: 22px 30px;
+    text-align: center;
+  }
+  .banner h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .banner p {
+    font-size: 13.5px;
+    color: #CBD5E1;
+    font-weight: 500;
+  }
+  .content {
+    padding: 22px 26px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Section frames */
+  .stage {
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    padding: 14px 18px 16px 18px;
+    position: relative;
+  }
+  .stage-1 { background: #EFF6FF; border-color: #93C5FD; }
+  .stage-log { background: #FFFBEB; border-color: #FCD34D; }
+  .stage-2 { background: #FAF5FF; border-color: #D8B4FE; }
+  .stage-3 { background: #F0FDFA; border-color: #5EEAD4; }
+  .stage-4 { background: #FEF2F2; border-color: #FCA5A5; }
+  .stage-out { background: #ECFDF5; border-color: #6EE7B7; }
+
+  .stage-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    padding: 4px 12px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+  }
+  .bg-blue   { background: #1D4ED8; }
+  .bg-amber  { background: #B45309; }
+  .bg-purple { background: #7E22CE; }
+  .bg-teal   { background: #0F766E; }
+  .bg-red    { background: #B91C1C; }
+  .bg-green  { background: #047857; }
+
+  /* Row layouts */
+  .row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1.2px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 11px 14px;
+    flex: 1;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F2544;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-body {
+    font-size: 12.2px;
+    line-height: 1.48;
+    color: #334155;
+  }
+  .card-body ul {
+    margin: 4px 0 0 16px;
+  }
+  .card-body li {
+    margin-bottom: 2px;
+  }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 11.4px;
+    background: #F1F5F9;
+    color: #0F172A;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .pill {
+    display: inline-block;
+    font-family: "Consolas", monospace;
+    font-size: 10.8px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .p-blue   { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+  .p-amber  { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+  .p-purple { background: #F3E8FF; color: #6B21A8; border-color: #D8B4FE; }
+  .p-teal   { background: #CCFBF1; color: #115E59; border-color: #5EEAD4; }
+  .p-red    { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+  .p-green  { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+
+  /* Horizontal arrow between cards */
+  .h-arrow {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 78px;
+    color: #1B365D;
+    font-size: 10.8px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .h-arrow .sym {
+    font-size: 22px;
+    line-height: 1;
+    margin: 2px 0;
+  }
+
+  /* Down arrow between stages */
+  .v-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 24px;
+    color: #1B365D;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .v-arrow .sym {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* Deep dive grid inside Stage 3 (Chặng 1 -> 6) */
+  .zoom-box {
+    background: #FFFFFF;
+    border: 1.5px dashed #0F766E;
+    border-radius: 9px;
+    padding: 14px 16px;
+  }
+  .zoom-header {
+    font-size: 13px;
+    font-weight: 800;
+    color: #115E59;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .step-strip {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 10px;
+  }
+  .step-card {
+    flex: 1;
+    background: #F8FAFC;
+    border: 1.2px solid #99F6E4;
+    border-left: 4px solid #0F766E;
+    border-radius: 6px;
+    padding: 9px 12px;
+  }
+  .step-card h3 {
+    font-size: 12.6px;
+    font-weight: 800;
+    color: #0F2544;
+    margin-bottom: 4px;
+  }
+  .step-card p, .step-card li {
+    font-size: 11.8px;
+    line-height: 1.44;
+    color: #334155;
+  }
+  .step-card ul { margin: 3px 0 0 15px; }
+
+  .branch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0;
+  }
+  .branch {
+    border-radius: 8px;
+    padding: 11px 14px;
+    border: 1.3px solid #CBD5E1;
+  }
+  .branch-get { background: #F0F9FF; border-color: #7DD3FC; }
+  .branch-search { background: #FFF7ED; border-color: #FDBA74; }
+  .branch-title {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  }
+  .branch-get .branch-title { color: #0369A1; }
+  .branch-search .branch-title { color: #C2410C; }
+
+  .sub-step {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+    font-size: 11.7px;
+    line-height: 1.42;
+    color: #1E293B;
+  }
+  .sub-step:last-child { margin-bottom: 0; }
+  .sub-step strong { color: #0F2544; }
+
+  .ab-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .ab-box {
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  .ab-a { background: #ECFDF5; border: 1px solid #6EE7B7; color: #064E3B; }
+  .ab-b { background: #FEFCE8; border: 1px solid #FDE047; color: #713F12; }
+
+  /* 7 gates mini grid inside Stage 4 */
+  .gates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 7px;
+  }
+  .gate-item {
+    background: #FFF5F5;
+    border: 1px solid #FECACA;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 10.9px;
+    line-height: 1.32;
+  }
+  .gate-item b { color: #991B1B; }
+  .gate-pass {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+  }
+  .gate-pass b { color: #065F46; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: #64748B;
+    padding-top: 4px;
+    border-top: 1px solid #E2E8F0;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="banner">
+    <h1>Bức tranh Tổng thể Quy trình Kiểm chứng Tính Nhất quán &amp; Nguyên tử cho Vector DBMS</h1>
+    <p>Pha 1 Online (Docker PG 18.7 / Qdrant 1.19.2 &amp; 1.20.2) &nbsp;➜&nbsp; Gate G0-5 / G2 (Model A ↔ Model B) &nbsp;➜&nbsp; Pha 2a (Chi tiết 6 Chặng Reference Model) &nbsp;➜&nbsp; Pha 2b (Checker 7 Cổng + P8 + 4 Baseline)</p>
+  </div>
+
+  <div class="content">
+
+    <!-- ================= BƯỚC 1: PHA 1 ONLINE ================= -->
+    <div class="stage stage-1">
+      <div class="stage-badge bg-blue">Bước 1 · Pha 1 Online — Bắn tải đa luồng &amp; Ghi vết trên Docker</div>
+      <div class="row">
+        <div class="card">
+          <div class="card-title">1. Harness &amp; Sinh dữ liệu</div>
+          <div class="card-body">
+            <code>campaign.py --seeds 401-405</code><br>
+            Gọi <code>generator.py</code> tự sinh tất định vector (<code>δ<sub>min</sub>=0,1</code>), 6 trường metadata <code>NOT NULL</code> &amp; <code>suite.py</code>.<br>
+            Mở đa luồng (<code>ThreadPoolExecutor</code>) bắn song song <code>UPSERT / UPDATE / DELETE / GET / SEARCH</code>.
+          </div>
+        </div>
+        <div class="h-arrow">
+          <span>Gửi lệnh +</span>
+          <span class="sym">➜</span>
+          <code>inv_ns / resp_ns</code>
+        </div>
+        <div class="card" style="border-color:#60A5FA; background:#F8FAFC;">
+          <div class="card-title">2. Docker SUT (<code>infra/docker-compose.yml</code>)</div>
+          <div class="card-body">
+            <ul>
+              <li><strong>PostgreSQL 18.7 + pgvector 0.8.7</strong> (<code>:55432</code>) — ACID/MVCC</li>
+              <li><strong>Qdrant v1.19.2</strong> (<code>:56333</code>) — WAL <code>wait=true/false</code></li>
+              <li><strong>Qdrant v1.20.2</strong> (<code>:56433</code>) — đối chứng đã vá <code>#11075</code></li>
+            </ul>
+          </div>
+        </div>
+        <div class="h-arrow">
+          <span>Kết quả +</span>
+          <span class="sym">➜</span>
+          <code>rowcount/opid/plan</code>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Adapter Ghi vết (Black-Box)</div>
+          <div class="card-body">
+            <code>pg.py</code> &amp; <code>qdrant_rest.py</code><br>
+            Ánh xạ <code>OK / ACK / FAIL / INDET</code>; đo <code>settle_ns</code> (PG); lưu <code>EXPLAIN</code> ở kết nối exact riêng; gom đủ <strong>27 trường phẳng</strong> không phán đúng/sai.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-arrow"><span class="sym">▼</span><span>Xuất trọn bộ 3 tệp log chuẩn (từ đây có thể TẮT DOCKER hoàn toàn)</span></div>
+
+    <!-- ================= 3 FILE LOG ================= -->
+    <div class="stage stage-log">
+      <div class="stage-badge bg-amber">Cầu nối Pha 1 ➜ Pha 2 — 3 Tệp Log Chuẩn Đầu vào (Bundle)</div>
+      <div class="row">
+        <div class="card" style="border-color:#FCD34D;">
+          <div class="card-title">📄 <code>contract.json</code></div>
+          <div class="card-body">Hợp đồng đang chạy (<code>sync_linearizable</code> hay <code>async_ordered</code>) &amp; dung sai <code>τ = 2e-4</code>, <code>τ<sub>score</sub> = 1e-4</code>.</div>
+        </div>
+        <div class="card" style="border-color:#FCD34D;">
+          <div class="card-title">📄 <code>values.json</code></div>
+          <div class="card-body">Từ điển gốc chứa mọi <code>vectors[wid]</code>, <code>meta[wid]</code> và <code>queries[query_seq]</code> do Harness sinh ra.</div>
+        </div>
+        <div class="card" style="border-color:#FCD34D;">
+          <div class="card-title">📄 <code>history.jsonl</code></div>
+          <div class="card-body">Biên bản 27 trường: mốc giờ <code>inv_ns/resp_ns</code>, <code>status</code>, <code>rowcount/opid/settle_ns</code> &amp; <strong><code>outputs</code> thật DB trả về</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-arrow"><span class="sym">▼</span><span>Nạp 3 tệp log vào quy trình thẩm định độc lập &amp; tính đáp án chuẩn Offline</span></div>
+
+    <!-- ================= BƯỚC 2: GATE G0-5 / G2 ================= -->
+    <div class="stage stage-2">
+      <div class="stage-badge bg-purple">Bước 2 · Gate G0-5 / G2 — Thẩm định Độc lập Hai Reference Model (Chống lỗi trọng tài)</div>
+      <div class="row">
+        <div class="card" style="border-color:#C084FC;">
+          <div class="card-title">👤 Bạn 1 — <code>refmodel_a</code> (Tối ưu)</div>
+          <div class="card-body">Đọc 3 file log (không chạm DB) → xuất <code>out_a.jsonl</code>. Dùng cắt mốc thời gian + DFS nhớ đệm + <code>bisect_right</code>.</div>
+        </div>
+        <div class="h-arrow" style="min-width:95px; color:#6B21A8;">
+          <span>Độc lập 100%</span>
+          <span class="sym">⇄</span>
+          <span>Không xem code nhau</span>
+        </div>
+        <div class="card" style="border-color:#C084FC;">
+          <div class="card-title">👤 Bạn 2 — <code>refmodel_b</code> (Vét cạn)</div>
+          <div class="card-body">Đọc 3 file log (không chạm DB) → xuất <code>out_b.jsonl</code>. Vét cạn thẳng theo định nghĩa toán học (<code>|May\Must| ≤ 8</code>).</div>
+        </div>
+        <div class="h-arrow" style="min-width:75px; color:#6B21A8;">
+          <span>Chấm chéo</span>
+          <span class="sym">➜</span>
+          <span>Bạn 3</span>
+        </div>
+        <div class="card" style="border-color:#9333EA; background:#FDF4FF; flex:1.35;">
+          <div class="card-title">⚖️ <code>diff_model_ab.py</code> — 3 Tầng Kiểm định</div>
+          <div class="card-body">
+            • <strong>Tầng 1:</strong> 18 test mẫu (<code>F01–F18</code>) → <code>A == B == expected.jsonl</code><br>
+            • <strong>Tầng 2:</strong> 800 test vi sai (<code>D001–D800</code>) → <strong>0 mismatches</strong><br>
+            • <strong>Tầng 3:</strong> 95 log Docker thật → <strong>0 mismatches</strong> ⇒ <span class="pill p-green">Gate G2 = GO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-arrow"><span class="sym">▼</span><span>Chi tiết bên trong Bước 3 (Pha 2a): 6 Chặng xử lý của Reference Model A &amp; Model B</span></div>
+
+    <!-- ================= BƯỚC 3: CHI TIẾT 6 CHẶNG MODEL A & B ================= -->
+    <div class="stage stage-3">
+      <div class="stage-badge bg-teal">Bước 3 · Pha 2a — Quy trình Logic 6 Chặng bên trong Model A &amp; Model B (Input 3 file ➜ out_a.jsonl / out_b.jsonl)</div>
+      <div class="zoom-box">
+        <!-- Chặng 1 & Chặng 2 -->
+        <div class="step-strip">
+          <div class="step-card">
+            <h3>CHẶNG 1 · Đọc &amp; Phân loại 3 tệp đầu vào</h3>
+            <p>Nạp <code>contract.json</code>, <code>values.json</code> (ép key sang <code>int</code>, vector sang <code>float64</code>) và <code>history.jsonl</code>. <strong>Loại bỏ mọi lệnh ghi <code>FAIL</code></strong>; gom lệnh ghi còn lại theo khóa <code>writes_by_key[k]</code>; tách danh sách lệnh đọc <code>reads</code> &amp; tập khóa <code>all_keys</code>.</p>
+          </div>
+          <div class="h-arrow" style="min-width:34px; color:#0F766E;"><span class="sym">➜</span></div>
+          <div class="step-card" style="flex:1.25;">
+            <h3>CHẶNG 2 · Dựng 2 đồ thị cạnh trên từng khóa <i>k</i></h3>
+            <ul>
+              <li><strong>Cạnh ép buộc <code>w₁ ⇒<sub>f</sub> w₂</code></strong> <em>(kéo tồn tại + ép thứ tự)</em>: <code>w₁</code> là <code>OK</code> và <code>resp(w₁) &lt; inv(w₂)</code>; <em>HOẶC</em> <code>async_ordered</code>, cùng <code>shard</code>, <code>w₁ ∈ {OK, ACK}</code> và <code>opid(w₁) &lt; opid(w₂)</code>.</li>
+              <li><strong>Cạnh thứ tự <code>w₁ →<sub>o</sub> w₂</code></strong> <em>(chỉ ép thứ tự)</em>: mọi cạnh <code>⇒<sub>f</sub></code> <strong>∪</strong> cặp <code>w₁</code> là <code>INDET</code> có <code>settle_ns(w₁) &lt; inv(w₂)</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Rẽ nhánh GET vs SEARCH -->
+        <div class="branch-grid">
+          <!-- Nhánh GET -->
+          <div class="branch branch-get">
+            <div class="branch-title">NHÁNH A · Nếu lệnh đọc Q là <code>GET(k)</code></div>
+            <div class="sub-step">
+              <strong>CHẶNG 3 · Tính <code>Must(Q, k)</code> &amp; <code>May(Q, k)</code>:</strong><br>
+              • <code>May</code> = { <code>w ∈ W<sub>k</sub> : inv(w) &lt; resp(Q)</code> }<br>
+              • <code>Must</code> = { <code>OK : resp(w) &lt; inv(Q)</code> } ∪ <code>Must<sub>read</sub></code> <em>(nếu <code>sync_linearizable</code>)</em>; đóng xuống theo <code>⇒<sub>f</sub></code>.
+            </div>
+            <div class="sub-step">
+              <strong>CHẶNG 4 · Chạy Solver duyệt đồ thị tính 3 tập (từ <code>⊥</code>, kiểm <code>rowcount</code>):</strong><br>
+              • <code>admissible</code>: tập <span style="font-family:Cambria Math,serif;font-weight:700;">𝒮</span><sub>adm</sub> chính (rỗng → <code>HISTORY_INCONSISTENT</code>; quá budget → <code>UNKNOWN</code>).<br>
+              • <code>strict_admissible</code>: tính lại khi coi mọi <code>INDET</code> không tác động.<br>
+              • <code>reference_admissible</code>: chỉ khi <code>async_ordered</code> (ép <code>sync</code> + coi <code>ACK = OK</code>).
+            </div>
+            <div class="sub-step">
+              <strong>CHẶNG 5a · Tính <code>forced_writes</code> (chỉ khi <code>sync</code> &amp; <code>obs ∈ admissible</code>):</strong><br>
+              Thử cấm từng <code>w ∈ (May \ Must)</code>: nếu cấm <code>w</code> làm mất <code>obs</code> ⇒ lưu <code>w</code> vào <code>forced_writes</code> để truyền thành <code>Must<sub>read</sub></code> cho các lệnh đọc đến sau (<code>Q ≺ Q'</code>).
+            </div>
+          </div>
+
+          <!-- Nhánh SEARCH -->
+          <div class="branch branch-search">
+            <div class="branch-title">NHÁNH B · Nếu lệnh đọc Q là <code>SEARCH(q, F, K)</code></div>
+            <div class="sub-step">
+              <strong>CHẶNG 3 &amp; 4 (lặp qua mọi khóa <code>y ∈ all_keys</code>):</strong><br>
+              Tính <code>Must(Q, y)</code>, <code>May(Q, y)</code> và chạy Solver để lấy <code>S<sub>y</sub> = S<sub>adm</sub>(Q, y)</code> cho từng khóa (lưu <code>per_key_admissible[y]</code>).
+            </div>
+            <div class="sub-step">
+              <strong>CHẶNG 5b · Đánh giá bộ lọc &amp; khoảng cách bằng <code>float64</code>:</strong><br>
+              • <code>elig(s) ⇔ s ≠ ⊥ ∧ F(values.meta[mid])</code> <em>(cấm dùng payload DB trả về)</em><br>
+              • <code>dist(s) = d<sub>cos</sub>(q, values.vectors[vid])</code><br>
+              • Suy ra: <code>poss_elig</code>, <code>def_elig</code>, <code>d_min</code>, <code>d_max</code>, <code>n_min = min(K, |def_elig|)</code>.
+            </div>
+            <div class="sub-step">
+              <strong>Tính tập khóa bắt buộc <code>must_in</code> (xét hòa <code>τ = 2e-4</code>):</strong><br>
+              <code>y ∈ def_elig</code> thuộc <code>must_in</code> nếu số khóa <code>z ≠ y</code> thuộc <code>poss_elig</code> có <code>d_min[z] ≤ d_max[y] + τ</code> nhỏ hơn <code>K</code>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Khác biệt Model A vs B + Chặng 6 -->
+        <div class="ab-compare">
+          <div class="ab-box ab-a">
+            <strong>⚡ Thuật toán Model A (<code>refmodel_a</code>):</strong> Cắt lịch sử theo mốc thời gian + <strong>DFS có nhớ đệm</strong> <code>(remaining, blocked, state)</code> + cắt tỉa sớm <code>rowcount</code>; tính <code>must_in</code> bằng <code>sort(d_min) + bisect_right</code> <strong>O(N log N)</strong>.
+          </div>
+          <div class="ab-box ab-b">
+            <strong>🔍 Thuật toán Model B (<code>refmodel_b</code>):</strong> Nếu <code>|May \ Must| &gt; 8</code> trả ngay <code>UNKNOWN</code>; duyệt thẳng mọi tập con <code>Must ⊆ D ⊆ May</code> đóng xuống theo <code>⇒<sub>f</sub></code> × mọi thứ tự topo <code>→<sub>o</sub></code>; tính <code>must_in</code> bằng 2 vòng lặp <strong>O(N²)</strong>.
+          </div>
+        </div>
+
+        <div class="step-strip" style="margin-top:10px; margin-bottom:0;">
+          <div class="step-card" style="background:#ECFDF5; border-color:#6EE7B7; border-left-color:#047857;">
+            <h3>CHẶNG 6 · Chuẩn hóa tất định &amp; Xuất <code>out_a.jsonl</code> / <code>out_b.jsonl</code></h3>
+            <p>Sắp chuẩn mọi mảng trạng thái (<code>null</code> đứng đầu, rồi tăng dần theo <code>(vid, mid)</code>); lọc theo <code>--op-ids</code> (nếu có); sắp xếp các dòng tăng dần theo <code>op_id</code> (chỉ xuất lệnh đọc) kèm <code>budget_used</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-arrow"><span class="sym">▼</span><span>Nạp <code>out_a.jsonl</code> (đáp án chuẩn) + 3 tệp log gốc (bài làm thật của DB) + <code>contracts.yaml</code> vào Bước 4</span></div>
+
+    <!-- ================= BƯỚC 4: PHA 2B CHECKER 7 CỔNG + P8 + BASELINES ================= -->
+    <div class="stage stage-4">
+      <div class="stage-badge bg-red">Bước 4 · Pha 2b Offline — Chấm bài (7 Cổng), Kiểm Toàn cục (P8) &amp; So sánh 4 Baseline</div>
+      <div class="row">
+        <div class="card" style="flex:2.15; border-color:#FCA5A5;">
+          <div class="card-title">🛡️ 1. <code>checker.py</code> — Bộ Kiểm tra 7 Cổng (Cổng 0 → Cổng 6, trượt cổng nào phán ngay)</div>
+          <div class="gates-grid">
+            <div class="gate-item"><b>Cổng 0 (Tiền ĐK):</b> Đủ 27 trường, khớp config, PG exact <code>EXPLAIN</code>, <code>[A-CLK]</code> → <code>NOT-OBSERVABLE</code>.</div>
+            <div class="gate-item"><b>Cổng 1 (W1–W4):</b> Không trùng ID, <code>|R|≤K</code>, khớp <code>score</code> (<code>τ<sub>score</sub></code>), thứ tự exact → <code>VIOLATION</code>.</div>
+            <div class="gate-item"><b>Cổng 2 (P6):</b> Giải mã <code>decode_vec</code> (PG: <code>0</code>, QD: <code>1e-4</code>) &amp; <code>m_wid</code> → <code>VIOLATION</code> (bịa).</div>
+            <div class="gate-item"><b>Cổng 3 (S<sub>adm</sub>):</b> So <code>outputs</code> với <code>out_a.jsonl</code> (<code>admissible/poss_elig</code>) → <code>VIOLATION-V/R</code> (P0/P1/P2/P3/P5).</div>
+            <div class="gate-item"><b>Cổng 4 (P4):</b> Kiểm <code>must_in ⊆ R</code> &amp; <code>|R|≥n<sub>min</sub></code>. Exact → <code>VIOLATION</code>; ANN → <code>ANN-MISS/SHORTFALL</code>.</div>
+            <div class="gate-item"><b>Cổng 5 (Liên đọc):</b> Nhất quán 1 câu SQL <code>P1a</code> &amp; đọc đơn điệu <code>P7b</code> → <code>VIOLATION-V/R</code>.</div>
+            <div class="gate-item"><b>Cổng 6 (P2-APP):</b> Nhóm 2 lệnh rời <code>gid</code> (Trường hợp B) → <code>APP-INVARIANT</code> (không đổ lỗi DB).</div>
+            <div class="gate-item gate-pass"><b>Đạt cả 7 Cổng:</b> Kiểm <code>strict_adm</code> &amp; <code>ref_adm</code> → <b><code>PASS</code></b> / <b><code>PASS-COND</code></b> (+ <code>permitted_anomaly</code>).</div>
+          </div>
+        </div>
+        <div class="card" style="flex:0.85; border-color:#FCA5A5;">
+          <div class="card-title">🔗 2. <code>p8_bruteforce.py</code></div>
+          <div class="card-body">
+            Kiểm <strong>tuyến tính hóa toàn lịch sử (<code>P8</code>)</strong> trên từng khóa đơn lẻ.<br><br>
+            Bắt các mâu thuẫn tổng thể mà chấm lẻ từng phép đọc có thể bỏ sót.<br><br>
+            <code>sync</code> → <code>PASS / HISTORY-INCONSISTENT</code><br>
+            <code>async</code> → <code>N/A</code>
+          </div>
+        </div>
+        <div class="card" style="flex:1.0; border-color:#FCA5A5;">
+          <div class="card-title">📊 3. <code>baselines.py</code> (RQ2)</div>
+          <div class="card-body">
+            Chấm cùng bộ log bằng 4 cách đơn giản hơn để chứng minh 7 Cổng giảm báo oan:
+            <ul>
+              <li><code>B1</code>: So ANN vs Exact ngây thơ</li>
+              <li><code>B2</code>: P4 chỉ đếm số lượng</li>
+              <li><code>B3</code>: Bỏ qua hợp đồng (<code>ACK=OK</code>)</li>
+              <li><code>B4</code>: Bỏ qua đồng thời (xếp theo <code>resp_ns</code>)</li>
+            </ul>
+            + <strong><code>Recall@K</code></strong> (xét hòa) &amp; <strong>Holm–Bonferroni</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-arrow"><span class="sym">▼</span><span>Xuất trọn bộ hiện vật phục vụ Báo cáo NCKH &amp; Tái lập</span></div>
+
+    <!-- ================= ĐẦU RA CUỐI ================= -->
+    <div class="stage stage-out">
+      <div class="stage-badge bg-green">Đầu ra Cuối cùng — Hiện vật Báo cáo NCKH &amp; Tái lập</div>
+      <div class="row">
+        <div class="card" style="border-color:#6EE7B7;">
+          <div class="card-title">📌 Cấp từng lượt chạy (mỗi thư mục run)</div>
+          <div class="card-body">
+            • <code>verdicts.jsonl</code> — phán quyết chi tiết từng phép đọc (10 nhóm nhãn chuẩn hóa)<br>
+            • <code>history_verdicts.jsonl</code> — kết quả tuyến tính hóa <code>P8</code> từng khóa<br>
+            • <code>summary.json</code> — bảng điểm tóm tắt lượt chạy + <code>B1–B4</code> + <code>Recall@K</code>
+          </div>
+        </div>
+        <div class="card" style="border-color:#6EE7B7;">
+          <div class="card-title">📈 Cấp toàn chiến dịch (thư mục tổng)</div>
+          <div class="card-body">
+            • <code>run_verdict_table.csv</code> — bảng tổng hợp kết quả mọi run (PG &amp; Qdrant)<br>
+            • <code>baseline_comparison.csv</code> — bảng đối sánh 7 Cổng vs <code>B1–B4</code> &amp; <code>Recall@K</code><br>
+            • <code>SHA256SUMS.txt</code> — mã băm toàn bộ tệp đảm bảo tái lập 100%
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Khung Kiểm chứng Tính Nhất quán &amp; Nguyên tử theo Hợp đồng cho Vector DBMS (Scope B: PostgreSQL 18.7/pgvector 0.8.7 &amp; Qdrant v1.19.2/v1.20.2) — Sơ đồ Tổng thể Toàn hệ thống
+    </div>
+  </div>
+</div>
+</body>
+</html>

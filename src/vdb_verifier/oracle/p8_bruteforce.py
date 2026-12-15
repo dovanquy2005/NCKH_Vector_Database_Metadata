@@ -17,8 +17,8 @@ from typing import Any
 
 import numpy as np
 
-from vdb_verifier.core.generator_v11 import decode_vec
-from vdb_verifier.core.schema_v11 import (
+from vdb_verifier.core.generator import decode_vec
+from vdb_verifier.core.schema import (
     HistoryRecord,
     HistoryVerdictRecord,
     OpStatusV11,
@@ -44,6 +44,7 @@ class KeyEvent:
 
 
 def _apply_step(ev: KeyEvent, state: State) -> tuple[bool, State]:
+    """Áp 1 sự kiện đơn khóa (GET hoặc lệnh ghi) lên trạng thái hiện tại để kiểm tra tuyến tính hóa P8."""
     if ev.op_type == "GET":
         return (ev.observed_state == state), state
     if ev.status == "FAIL":
@@ -68,7 +69,7 @@ def _apply_step(ev: KeyEvent, state: State) -> tuple[bool, State]:
         return True, None
     if ev.op_type == "DELETE":
         return True, None
-    if ev.op_type == "UPDATE_VEC":
+    if ev.op_type in ("UPDATE_VECTOR", "UPDATE_VEC"):
         assert ev.wid is not None
         return True, (ev.wid, state[1])
     if ev.op_type == "UPDATE_META":
@@ -81,11 +82,11 @@ def check_key_linearizable_bruteforce(
     events: list[KeyEvent],
     budget: int = 200_000,
 ) -> tuple[VerdictLabelV11, str]:
-    """Exact memoized DFS linearizability checker for one key.
+    """Bộ kiểm tuyến tính hóa P8 vét cạn (DFS + nhớ đệm theo bitmask) cho toàn bộ lịch sử của 1 khóa.
 
-    Real-time constraint: if a.eff_end < b.inv_ns, then a must linearize before b
-    (where eff_end = settle_ns for INDET if present, else resp_ns for OK).
-    INDET writes may either linearize (before their settle_ns) or be skipped.
+    - Bảo toàn thứ tự thời gian thực (eff_end[i] < inv_ns[j] => i phải xảy ra trước j).
+    - Với lệnh ghi INDET: thử cả 2 nhánh (đã áp dụng trước settle_ns, hoặc không tác động).
+    - Trả về PASS (tuyến tính hóa được), HISTORY_INCONSISTENT (mâu thuẫn), hoặc UNKNOWN (hết budget).
     """
     active = [e for e in events if e.status != "FAIL"]
     n = len(active)
@@ -160,7 +161,7 @@ def check_p8_history(
     system: str = "postgresql+pgvector",
     budget_per_key: int = 200_000,
 ) -> list[HistoryVerdictRecord]:
-    """Run P8 linearizability check per key across a history."""
+    """Chạy kiểm tra tuyến tính hóa P8 cho từng khóa trên toàn lịch sử (trả N/A nếu hợp đồng async_ordered)."""
     semantics = str(contract.get("semantics", "sync_linearizable"))
     if semantics != "sync_linearizable":
         return [

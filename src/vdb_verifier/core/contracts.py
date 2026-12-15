@@ -23,9 +23,10 @@ NON_GUARANTEE_PROVENANCE = frozenset({"NG"})
 
 
 class ContractRegistry:
-    """Loaded representation of specs/02_Database_Contracts.yaml."""
+    """Bộ nạp và tra cứu hồ sơ hợp đồng từ profiles/contracts.yaml."""
 
     def __init__(self, raw: dict[str, Any], source_path: Path | None = None) -> None:
+        # Lưu toàn bộ dữ liệu YAML gốc và tách sẵn thành các bảng tra cứu nhanh
         self.raw = raw
         self.source_path = source_path
         self.spec_version: str = str(raw.get("spec_version", "1.1"))
@@ -38,6 +39,7 @@ class ContractRegistry:
 
     @classmethod
     def load(cls, path: Path | str | None = None) -> ContractRegistry:
+        """Đọc file YAML hợp đồng (mặc định profiles/contracts.yaml) và trả về ContractRegistry."""
         target = Path(path) if path is not None else DEFAULT_CONTRACTS_PATH
         with target.open("r", encoding="utf-8") as fh:
             data = yaml.safe_load(fh)
@@ -46,21 +48,24 @@ class ContractRegistry:
         return cls(raw=data, source_path=target)
 
     def get_profile(self, contract_id: str) -> dict[str, Any]:
+        """Lấy cấu hình chi tiết của một hồ sơ hợp đồng (vd: PG-AUTOCOMMIT, QD-1NODE-WAIT)."""
         if contract_id not in self.profiles:
             raise KeyError(f"Unknown contract_id: {contract_id!r}")
         return self.profiles[contract_id]
 
     def get_semantics(self, contract_id: str) -> str:
+        """Trả về chế độ ngữ nghĩa S_adm của hợp đồng: 'sync_linearizable' hoặc 'async_ordered'."""
         return str(self.get_profile(contract_id)["semantics"])
 
     def is_in_scope(self, contract_id: str) -> bool:
+        """Kiểm tra hồ sơ hợp đồng có nằm trong phạm vi thực nghiệm chính (Scope B) hay không."""
         prof = self.get_profile(contract_id)
         scope_note = str(prof.get("scope", ""))
         return "OUT OF SCOPE" not in scope_note.upper()
 
     def get_provenance(self, prop: str, contract_id: str) -> str:
-        """Return provenance label (V, V(c), CODE, R, NG, NA) for (property, contract_id)."""
-        # Normalize W1..W4 and P1..P8 keys as stored in YAML
+        """Tra nhãn nguồn gốc (V, V(c), CODE, R, NG, NA) cho cặp (thuộc tính, hợp đồng)."""
+        # Chuẩn hóa khóa W1/W2 theo đúng tên trong file YAML
         prop_key = prop
         if prop in ("W1", "W2") and "W1/W2" in self.applicability:
             prop_key = "W1/W2"
@@ -72,13 +77,13 @@ class ContractRegistry:
             return str(cell.get("label", "R"))
         if isinstance(cell, str):
             return cell
-        # Fallback: inspect property-level default
+        # Dự phòng: lấy nhãn mặc định cấp thuộc tính nếu không có theo từng profile
         if "label" in entry:
             return str(entry["label"])
         return "R"
 
     def violation_label_for(self, prop: str, contract_id: str) -> str:
-        """Map a detected violation to VIOLATION-V or VIOLATION-R based on provenance."""
+        """Ánh xạ vi phạm thành VIOLATION-V (nếu hãng cam kết V/V(c)) hoặc VIOLATION-R (nếu R/CODE)."""
         prov = self.get_provenance(prop, contract_id)
         if prov in VENDOR_PROVENANCE:
             return "VIOLATION-V"
@@ -90,7 +95,7 @@ class ContractRegistry:
         tau: float = 2e-4,
         tau_score: float = 1e-4,
     ) -> dict[str, Any]:
-        """Build specs/09 contract.json payload."""
+        """Tạo nội dung file contract.json chuẩn đầu vào cho Reference Model (Pha 1 -> Pha 2)."""
         return {
             "contract_id": contract_id,
             "semantics": self.get_semantics(contract_id),
