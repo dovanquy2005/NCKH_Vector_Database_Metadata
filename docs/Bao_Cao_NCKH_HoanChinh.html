@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Báo cáo Tiến độ NCKH — VDB Verifier</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 16mm 15mm 18mm 15mm;
+    @top-left {
+      content: "Báo cáo Tiến độ — Kiểm thử Tính Nhất quán & Nguyên tử cho Vector DBMS";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #5A6B7C;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @top-right {
+      content: "VDB Verifier · Spec v1.1 · Scope B";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #5A6B7C;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+      margin-bottom: 6pt;
+    }
+    @bottom-left {
+      content: "PostgreSQL 18.7/pgvector 0.8.7 & Qdrant 1.19.2/1.20.2";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #64748B;
+      border-top: 0.5pt solid #CBD5E1;
+      padding-top: 3pt;
+    }
+    @bottom-right {
+      content: "Trang " counter(page) " / " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #334155;
+      border-top: 0.5pt solid #CBD5E1;
+      padding-top: 3pt;
+    }
+  }
+  @page :first {
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+    font-size: 9.8pt;
+    line-height: 1.42;
+    color: #1E293B;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .doc-header {
+    text-align: center;
+    border-bottom: 2.2pt solid #1B365D;
+    padding-bottom: 10pt;
+    margin-bottom: 12pt;
+  }
+  .doc-kicker {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    letter-spacing: 0.7pt;
+    color: #1B365D;
+    text-transform: uppercase;
+    margin-bottom: 3pt;
+  }
+  .doc-edition {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.5pt;
+    font-style: italic;
+    color: #475569;
+    margin-bottom: 8pt;
+  }
+  .doc-title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16pt;
+    font-weight: 800;
+    color: #0F2544;
+    line-height: 1.25;
+    margin: 4pt 0 6pt 0;
+    text-transform: uppercase;
+  }
+  .doc-subtitle {
+    font-size: 10pt;
+    font-style: italic;
+    color: #334155;
+    line-height: 1.38;
+    margin: 0 auto;
+    max-width: 94%;
+  }
+
+  .kpi-grid {
+    display: flex;
+    gap: 6pt;
+    margin: 8pt 0 10pt 0;
+    break-inside: avoid;
+  }
+  .kpi-card {
+    flex: 1;
+    background: #F4F7FB;
+    border: 0.6pt solid #B8CBE0;
+    border-top: 2.2pt solid #1B365D;
+    border-radius: 2pt;
+    padding: 6pt 6pt;
+    text-align: center;
+  }
+  .kpi-val {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12.5pt;
+    font-weight: 800;
+    color: #0F2544;
+    line-height: 1.15;
+  }
+  .kpi-label {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.4pt;
+    color: #475569;
+    margin-top: 2.5pt;
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11.8pt;
+    font-weight: 800;
+    color: #0F2544;
+    border-bottom: 1.3pt solid #1B365D;
+    padding-bottom: 3pt;
+    margin: 14pt 0 7pt 0;
+    text-transform: uppercase;
+    page-break-after: avoid;
+    break-after: avoid;
+    text-align: left;
+  }
+  h2 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.3pt;
+    font-weight: 700;
+    color: #1B365D;
+    margin: 10pt 0 4.5pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
+    text-align: left;
+  }
+  h3 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #2B5B84;
+    margin: 7pt 0 3pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
+    text-align: left;
+  }
+
+  p { margin: 0 0 5.5pt 0; }
+  ul, ol { margin: 2pt 0 6pt 0; padding-left: 16pt; }
+  li { margin-bottom: 2.5pt; }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.3pt;
+    background: #F1F5F9;
+    color: #0F172A;
+    padding: 0.5pt 2.5pt;
+    border-radius: 2pt;
+  }
+  th code {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    padding: 0.5pt 3pt;
+  }
+  .math { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
+  .cal { font-family: "Cambria Math", "Segoe UI Symbol", serif; font-weight: 600; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5pt 0 8pt 0;
+    font-size: 8.5pt;
+    line-height: 1.33;
+    text-align: left;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    background: #1B365D;
+    color: #FFFFFF;
+    padding: 4.5pt 5pt;
+    border: 0.5pt solid #1B365D;
+    vertical-align: middle;
+  }
+  td {
+    padding: 3.8pt 5pt;
+    border: 0.5pt solid #CBD5E1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #F8FAFC; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .center { text-align: center; }
+  .row-highlight { background: #FEF2F2 !important; font-weight: 600; }
+  .row-total { background: #EFF4F9 !important; font-weight: 700; }
+
+  .meta-table td:first-child {
+    width: 24%;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 8.4pt;
+    background: #EFF4F9;
+    color: #0F2544;
+  }
+  .compact-table td, .compact-table th {
+    padding: 2.8pt 4.2pt;
+    font-size: 7.9pt;
+    line-height: 1.26;
+  }
+
+  .callout {
+    background: #F4F7FB;
+    border: 0.6pt solid #B8CBE0;
+    border-left: 3pt solid #1B365D;
+    padding: 7pt 9pt;
+    margin: 6pt 0 8pt 0;
+    break-inside: avoid;
+  }
+  .callout-title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #0F2544;
+    margin-bottom: 3.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.2pt;
+  }
+  .callout-warm {
+    background: #FFFBF2;
+    border: 0.6pt solid #E5C88B;
+    border-left: 3pt solid #B45309;
+  }
+  .callout-warm .callout-title { color: #92400E; }
+
+  .badge {
+    display: inline-block;
+    font-family: "Consolas", monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 0.8pt 3.5pt;
+    border-radius: 2pt;
+    border: 0.5pt solid transparent;
+    white-space: nowrap;
+  }
+  .b-v    { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+  .b-code { background: #E0F2FE; color: #075985; border-color: #7DD3FC; }
+  .b-r    { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+  .b-ng   { background: #F3E8FF; color: #6B21A8; border-color: #D8B4FE; }
+  .b-a    { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+  .b-na   { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+  .b-err  { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+  .b-ok   { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+
+  .figure {
+    text-align: center;
+    margin: 7pt 0 9pt 0;
+    break-inside: avoid;
+  }
+  .figure img {
+    max-width: 98%;
+    height: auto;
+    border: 0.6pt solid #CBD5E1;
+    border-radius: 2pt;
+  }
+  .caption {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.2pt;
+    font-style: italic;
+    color: #475569;
+    margin-top: 3.5pt;
+    text-align: center;
+  }
+
+  .toc-box {
+    border: 0.6pt solid #CBD5E1;
+    background: #FAFBFD;
+    padding: 9pt 13pt;
+    margin: 6pt 0 10pt 0;
+  }
+  .toc-title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11pt;
+    font-weight: 800;
+    color: #0F2544;
+    text-align: center;
+    letter-spacing: 0.5pt;
+    border-bottom: 1pt solid #1B365D;
+    padding-bottom: 4pt;
+    margin-bottom: 7pt;
+  }
+  .toc-sec {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 8.9pt;
+    color: #0F2544;
+    margin-top: 5.5pt;
+    margin-bottom: 1.5pt;
+  }
+  .toc-sub {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 8.3pt;
+    color: #334155;
+    padding-left: 14pt;
+    line-height: 1.42;
+  }
+
+  .page-break { page-break-before: always; break-before: page; }
+  .ref-list { padding-left: 18pt; font-size: 8.6pt; line-height: 1.4; }
+  .ref-list li { margin-bottom: 3pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== TRANG 1: BÌA & TÓM TẮT ===================== -->
+<div class="doc-header">
+  <div class="doc-title">Xây dựng và Đánh giá Bộ Kiểm thử Tính Nhất quán và Nguyên tử theo Hợp đồng cho Hệ Quản trị CSDL Vector</div>
+  <div class="doc-subtitle">Khung kiểm chứng thực nghiệm hai pha tích hợp Hồ sơ Hợp đồng Ngữ nghĩa, Tập Trạng thái Chấp nhận được <span class="cal">𝒮</span><sub>adm</sub>, Bộ Kiểm tra 7 Cổng và Thẩm định Vi sai hai Mô hình Tham chiếu độc lập trên PostgreSQL/pgvector &amp; Qdrant</div>
+</div>
+
+<table class="meta-table">
+  <tbody>
+    <tr>
+      <td>Phạm vi thực nghiệm</td>
+      <td><strong>Scope B (Đơn nút khóa cứng):</strong> PostgreSQL 18.7 + pgvector 0.8.7 (<code>PG-AUTOCOMMIT</code>), Qdrant 1.19.2 (<code>QD-1NODE-WAIT</code> / <code>NOWAIT</code>), và Qdrant 1.20.2 (hệ đối chứng bản vá <code>S13 / #11075</code>).</td>
+    </tr>
+    <tr>
+      <td>Chiến dịch chính thức</td>
+      <td><strong>19 cấu hình × 10 seeds (<code>401–410</code>) = 190 lượt chạy độc lập</strong> (21.700 thao tác ghi/đọc thực tế trên 3 container Docker), niêm phong toàn vẹn bằng <code>runs/campaign_10seeds/SHA256SUMS.txt</code>.</td>
+    </tr>
+    <tr>
+      <td>Thẩm định Oracle (Gate G2)</td>
+      <td><strong>100% trùng khớp (<code>10.618 / 10.618</code> phép đọc, 0 mismatch, 0 <code>UNKNOWN</code>)</strong> giữa hai mô hình tham chiếu cài đặt độc lập <code>refmodel_a</code> và <code>refmodel_b</code> qua đủ 3 tầng (18 conformance + 800 differential + 190 log thật).</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-val">100%</div>
+    <div class="kpi-label">Gate G2 Match<br>(10.618 / 10.618 đọc)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-val">190 / 21.700</div>
+    <div class="kpi-label">Lượt chạy / Thao tác<br>(10 seeds 401–410)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-val">100 vs 0</div>
+    <div class="kpi-label">Lỗi lọc #11075<br>(Qd 1.19.2 vs 1.20.2)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-val">F1 = 1,000</div>
+    <div class="kpi-label">7 Cổng vs B1–B4<br>(0 FP · 0 FN)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-val">6,66 giây</div>
+    <div class="kpi-label">Chấm Offline 190 lượt<br>(35 ms/lượt · 0% UNK)</div>
+  </div>
+</div>
+
+<div class="callout">
+  <div class="callout-title">Tóm tắt (Abstract)</div>
+  <p>Các hệ quản trị cơ sở dữ liệu vector (VDBMS) đóng vai trò hạ tầng cốt lõi cho tìm kiếm ngữ nghĩa và sinh tăng cường truy xuất (RAG), nơi mỗi bản ghi kết hợp đồng thời vector đặc trưng nhiều chiều và siêu dữ liệu có cấu trúc. Tuy nhiên, các bộ đánh giá phổ biến hiện nay chủ yếu đo lường hiệu năng (QPS, độ trễ, <code>Recall@K</code>) mà bỏ qua tính đúng đắn dữ liệu dưới tải ghi/đọc đồng thời. Ngược lại, áp dụng máy móc các bộ kiểm chứng CSDL truyền thống thường gây <strong>quy lỗi oan (false positive)</strong> vì không phân biệt được lỗi thật của DBMS với trạng thái đọc trễ hợp lệ theo hợp đồng bất đồng bộ, sai số bỏ sót tự nhiên của chỉ mục HNSW, hoặc trạng thái xé đôi do lỗi tách lệnh tầng ứng dụng.</p>
+  <p style="margin-bottom:0;">Đề tài xây dựng <strong>VDB Verifier</strong> — khung kiểm chứng thực nghiệm hai pha <strong>có xét hợp đồng</strong> trên bốn trụ cột: (1) Hồ sơ hợp đồng truy vết bằng chứng với 7 nhãn nguồn gốc; (2) Mô hình ngữ nghĩa hình thức <span class="cal">𝒮</span><sub>adm</sub> tách phiên bản <code>(vid, mid)</code> xử lý tường minh <code>INDET/settle_ns</code>, <code>ACK/opid</code>, <code>rowcount</code> và ngưỡng hòa số học <code>τ = 2e-4</code>; (3) Bộ Kiểm tra 7 Cổng (Cổng 0–6) phân định <code>VIOLATION-V/R</code>, <code>APP-INVARIANT</code>, <code>ANN-MISS</code> và <code>permitted_anomaly</code>; và (4) Cơ chế chống lỗi Oracle đối chiếu chéo <code>refmodel_a</code> ↔ <code>refmodel_b</code> đạt <strong>100% đồng thuận (10.618/10.618 phép đọc)</strong>. Trên 190 lượt chạy Docker thật, khung kiểm thử phát hiện chính xác <strong>100/100</strong> lỗi lọc <code>#11075</code> trên Qdrant 1.19.2 (<code>0/100</code> trên Qdrant 1.20.2), tách chuẩn 300 <code>APP-INVARIANT</code> và 185 <code>ANN-MISS</code>, đạt <strong><code>Precision = Recall = F1 = 1,000</code></strong> vượt trội 4 baseline <code>B1–B4</code> với thời gian chấm Offline toàn chiến dịch chỉ <strong>6,66 giây</strong>.</p>
+</div>
+
+<p><strong>Từ khóa:</strong> <em>Vector DBMS, Tính nhất quán theo hợp đồng, Tính nguyên tử vector–metadata, Tuyến tính hóa, Bộ Kiểm tra 7 Cổng, Đối chiếu vi sai, PostgreSQL/pgvector, Qdrant.</em></p>
+
+<!-- ===================== TRANG 2: MỤC LỤC ===================== -->
+<div class="page-break"></div>
+<div class="toc-box">
+  <div class="toc-title">MỤC LỤC TỔNG HỢP</div>
+  <div class="toc-sec">CHƯƠNG 1. MỞ ĐẦU</div>
+  <div class="toc-sub">
+    1.1. Đặt vấn đề và tính cấp thiết của đề tài<br>
+    1.2. Mục tiêu và phạm vi nghiên cứu (Scope B)<br>
+    1.3. Câu hỏi nghiên cứu (RQ1–RQ3) và bốn đóng góp khoa học (C1–C4)<br>
+    1.4. Bố cục báo cáo
+  </div>
+  <div class="toc-sec">CHƯƠNG 2. TỔNG QUAN NGHIÊN CỨU</div>
+  <div class="toc-sub">
+    2.1. Kiến trúc lưu trữ và truy vấn hỗn hợp trong VDBMS<br>
+    2.2. Kiểm chứng tính nhất quán và tuyến tính hóa trong CSDL<br>
+    2.3. Kiểm thử phần mềm và phát hiện lỗi trên VDBMS<br>
+    2.4. Khoảng trống nghiên cứu và định vị đề tài
+  </div>
+  <div class="toc-sec">CHƯƠNG 3. PHƯƠNG PHÁP LUẬN VÀ KIẾN TRÚC HỆ THỐNG KIỂM CHỨNG</div>
+  <div class="toc-sub">
+    3.1. Kiến trúc kiểm chứng Hai Pha (Online Ghi vết Docker → Offline Chấm bài)<br>
+    3.2. Hệ 7 nhãn nguồn gốc mệnh đề và Hồ sơ Hợp đồng Nhất quán<br>
+    3.3. Mô hình hệ thống hình thức <span class="cal">𝒮</span><sub>adm</sub>, dung sai số học và hệ thuộc tính kiểm chứng<br>
+    3.4. Bộ Kiểm tra 7 Cổng và Hai Mô hình Tham chiếu độc lập (<code>refmodel_a</code> ↔ <code>refmodel_b</code>)<br>
+    3.5. Bộ kịch bản thực nghiệm (<code>S1–S13</code>) và 4 chiến lược đối chứng (<code>B1–B4</code>)
+  </div>
+  <div class="toc-sec">CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM VÀ PHÂN TÍCH</div>
+  <div class="toc-sub">
+    4.1. Thiết lập môi trường Docker khóa cứng và quy mô chiến dịch 10 seeds<br>
+    4.2. Thẩm định độ tin cậy của Trọng tài tham chiếu (Gate G2)<br>
+    4.3. Kết quả RQ1 — Mức độ tuân thủ Tính Nguyên tử và Tính Nhất quán<br>
+    4.4. Kết quả RQ2 — Đối sánh Bộ Kiểm tra 7 Cổng với 4 Baseline (<code>B1–B4</code>)<br>
+    4.5. Kết quả RQ3 — Hiệu năng chấm Offline của <code>refmodel_a</code> + Bộ Kiểm tra 7 Cổng
+  </div>
+  <div class="toc-sec">CHƯƠNG 5. THẢO LUẬN, ĐE DỌA HIỆU LỰC, KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN</div>
+  <div class="toc-sub">
+    5.1. Thảo luận chuyên sâu<br>
+    5.2. Quản trị 5 nhóm đe dọa tính hợp lệ (Threats to Validity)<br>
+    5.3. Kết luận và Phát biểu Kết luận Khoa học Chuẩn hóa<br>
+    5.4. Hạn chế và hướng phát triển tiếp theo
+  </div>
+  <div class="toc-sec">PHỤ LỤC A. DANH MỤC BẰNG CHỨNG KỸ THUẬT (E01–E22) &amp; CẤU HÌNH DOCKER KHÓA CỨNG</div>
+  <div class="toc-sec">PHỤ LỤC B. DANH MỤC TÀI LIỆU THAM KHẢO HỌC THUẬT (CHUẨN IEEE)</div>
+</div>
+
+<!-- ===================== CHƯƠNG 1 ===================== -->
+<h1>Chương 1. Mở đầu</h1>
+
+<h2>1.1. Đặt vấn đề và tính cấp thiết của đề tài</h2>
+<p>Sự phát triển bùng nổ của các mô hình ngôn ngữ lớn (LLM) và kiến trúc sinh tăng cường truy xuất (Retrieval-Augmented Generation — RAG) đã đưa các hệ quản trị cơ sở dữ liệu vector (VDBMS) như <strong>PostgreSQL/pgvector</strong>, <strong>Qdrant</strong>, <strong>Milvus</strong> và <strong>Weaviate</strong> trở thành thành phần cốt lõi trong hạ tầng dữ liệu hiện đại. Trong các hệ thống này, mỗi đối tượng dữ liệu không chỉ mang một vector nhúng nhiều chiều (<em>embedding</em>) mà còn gắn chặt với tập <strong>siêu dữ liệu (metadata)</strong> phục vụ phân quyền truy cập (RBAC/multi-tenant), lọc trạng thái hiệu lực, danh mục hoặc mốc thời gian.</p>
+<p>Dưới tải ghi–đọc đồng thời, mọi sai lệch nhất quán giữa vector và metadata đều tiềm ẩn rủi ro nghiêm trọng: truy vấn lọc có thể trả về bản ghi vi phạm điều kiện phân quyền (rò rỉ dữ liệu chéo người dùng), đọc phải <strong>trạng thái xé đôi (<em>torn state</em>)</strong> kết hợp vector phiên bản mới với metadata phiên bản cũ, hoặc bỏ sót bản ghi đã xác nhận ghi thành công. Tuy nhiên, việc kiểm chứng tính đúng đắn của VDBMS hiện đối mặt ba thách thức căn bản:</p>
+<ol>
+  <li><strong>Không tồn tại hợp đồng nhất quán chung:</strong> PostgreSQL/pgvector kế thừa giao dịch đồng bộ ACID/MVCC, trong khi Qdrant xử lý cập nhật bất đồng bộ qua nhật ký WAL với tham số khả kiến <code>wait=true/false</code>. Đánh giá mọi hệ thống bằng một chuẩn cứng nhắc sẽ dẫn tới kết luận sai bản chất.</li>
+  <li><strong>Ba nguồn nhiễu dễ gây quy lỗi oan:</strong> Sai số xấp xỉ của chỉ mục HNSW (<code>ANN-MISS</code>), đọc trễ hợp lệ sau <code>ACK</code> ở chế độ bất đồng bộ (<code>permitted_anomaly</code>), và lỗi tách lệnh cập nhật vector/metadata ở tầng ứng dụng (<code>P2-APP</code>) thường bị các bộ kiểm thử ngây thơ quy nhầm thành lỗi nhất quán DBMS.</li>
+  <li><strong>Bài toán độ tin cậy của Oracle (Oracle Problem):</strong> Nếu bản thân bộ kiểm chứng có sai sót trong xử lý đồng thời, trạng thái <code>INDET</code> hoặc hòa số học dấu phẩy động, mọi kết luận về hệ CSDL đều mất hiệu lực khoa học.</li>
+</ol>
+
+<h2>1.2. Mục tiêu và phạm vi nghiên cứu (Scope B)</h2>
+<p>Đề tài nhằm thiết kế, cài đặt và đánh giá thực nghiệm khung kiểm chứng hai pha <strong>VDB Verifier</strong> có xét hợp đồng, không báo động giả và có cơ chế tự thẩm định Oracle độc lập. Phạm vi nghiên cứu được khóa cứng ở <strong>Scope B</strong>:</p>
+<ul>
+  <li><strong>PostgreSQL 18.7 + pgvector 0.8.7</strong> (<code>127.0.0.1:55432</code>): đại diện kiến trúc mở rộng SQL ACID/MVCC, kiểm thử hợp đồng <code>PG-AUTOCOMMIT</code> trên 3 mức cô lập (<code>Read Committed</code>, <code>Repeatable Read</code>, <code>Serializable</code>).</li>
+  <li><strong>Qdrant 1.19.2</strong> (<code>127.0.0.1:56333</code>, SUT đơn nút): đại diện kiến trúc VDBMS thuần WAL bất đồng bộ, kiểm thử đồng thời hai hợp đồng <code>QD-1NODE-WAIT</code> và <code>QD-1NODE-NOWAIT</code>.</li>
+  <li><strong>Qdrant 1.20.2</strong> (<code>127.0.0.1:56433</code>, Control): phiên bản đối chứng đã vá lỗi lọc thực tế <code>#11075</code> cho kịch bản kiểm soát dương tính <code>S13</code>.</li>
+</ul>
+
+<h2>1.3. Câu hỏi nghiên cứu và đóng góp khoa học</h2>
+<ul>
+  <li><strong>RQ1 (Tuân thủ hợp đồng):</strong> PostgreSQL/pgvector và Qdrant có tuân thủ tính nguyên tử vector–metadata, tính đúng đắn bộ lọc và tuyến tính hóa đúng như hợp đồng công bố dưới tải đồng thời và các kịch bản biên hay không?</li>
+  <li><strong>RQ2 (Hiệu quả chống báo động giả &amp; bỏ lọt):</strong> So với 4 chiến lược đối chứng đơn giản (<code>B1–B4</code>), Bộ Kiểm tra 7 Cổng giúp giảm báo động giả (FP) và tránh bỏ lọt lỗi thật (FN) ở mức nào?</li>
+  <li><strong>RQ3 (Hiệu năng chấm Offline):</strong> Chi phí tính toán Offline của Bộ Kiểm tra 7 Cổng kết hợp <code>refmodel_a</code> có đủ nhanh để tích hợp vào quy trình kiểm thử hồi quy thực tế không?</li>
+</ul>
+<p><strong>Bốn đóng góp chính (C1–C4):</strong> (<strong>C1</strong>) Chuẩn hóa 21 mệnh đề hợp đồng truy vết bằng chứng gắn 7 nhãn nguồn gốc; (<strong>C2</strong>) Xây dựng mô hình hình thức <span class="cal">𝒮</span><sub>adm</sub> và Bộ Kiểm tra 7 Cổng phân định rạch ròi 11 nhãn phán quyết; (<strong>C3</strong>) Thiết lập cơ chế đối chiếu chéo 3 tầng Gate G2 giữa hai mô hình tham chiếu độc lập <code>refmodel_a</code> ↔ <code>refmodel_b</code>; và (<strong>C4</strong>) Cung cấp bộ bằng chứng thực nghiệm tái lập 190 lượt chạy Docker thật (21.700 thao tác) tái hiện 100% lỗi <code>#11075</code> và chứng minh <code>F1 = 1,000</code>.</p>
+
+<h2>1.4. Bố cục báo cáo</h2>
+<p>Phần còn lại của báo cáo gồm: <strong>Chương 2</strong> tổng quan nghiên cứu liên quan; <strong>Chương 3</strong> trình bày phương pháp luận, mô hình <span class="cal">𝒮</span><sub>adm</sub> và Bộ Kiểm tra 7 Cổng; <strong>Chương 4</strong> phân tích kết quả Gate G2 và thực nghiệm 10 seeds cho RQ1–RQ3; <strong>Chương 5</strong> thảo luận, quản trị đe dọa hiệu lực, kết luận và hướng phát triển; <strong>Phụ lục A &amp; B</strong> liệt kê bằng chứng kỹ thuật, cấu hình Docker và tài liệu tham khảo.</p>
+
+<!-- ===================== CHƯƠNG 2 ===================== -->
+<h1>Chương 2. Tổng quan Nghiên cứu</h1>
+
+<h2>2.1. Kiến trúc lưu trữ và truy vấn hỗn hợp trong VDBMS</h2>
+<p>Các hệ quản trị CSDL vector hiện đại hình thành theo hai trường phái kiến trúc: (1) <strong>Mở rộng CSDL quan hệ</strong> như PostgreSQL + pgvector, lưu cột <code>vector</code> chung dòng với metadata trong cùng trang heap và thừa hưởng trọn vẹn ACID/MVCC/WAL đồng bộ; và (2) <strong>CSDL vector chuyên dụng</strong> như Qdrant, Milvus, tách biệt lưu trữ vector, chỉ mục HNSW và chỉ mục payload theo segment với tiến trình nền áp dụng WAL bất đồng bộ. Sự giao thoa giữa cập nhật đồng thời, đánh chỉ mục nền và lọc hỗn hợp (<em>pre-/post-/in-graph filtering</em>) tạo ra nhiều lớp lỗi ngữ nghĩa mà các benchmark hiệu năng như ANN-Benchmarks hay VectorDBBench không hề phát hiện.</p>
+
+<h2>2.2. Kiểm chứng tính nhất quán và tuyến tính hóa trong CSDL</h2>
+<p>Tính tuyến tính hóa (<em>Linearizability</em>) của Herlihy và Wing [1] là chuẩn mực cho tính nhất quán mạnh, yêu cầu mỗi thao tác có hiệu lực tại một điểm nguyên tử trong khoảng <code>[inv_ns, resp_ns]</code>. Các nghiên cứu nền tảng của Wing &amp; Gong [2] và Gibbons &amp; Korach [3] cùng bộ kiểm <strong>Porcupine</strong> [5] đã đưa kiểm chứng tuyến tính hóa vào thực tiễn. Ở cấp giao dịch CSDL, Crooks et al. [4] và <strong>Jepsen / Elle</strong> [6, 14] chứng minh hiệu quả của kiểm thử hộp đen dựa trên vết lịch sử. Tuy nhiên, các hệ thống này chỉ giả định phép đọc chính xác (SQL/KV) và không mô hình hóa truy vấn Top-K xấp xỉ có hòa khoảng cách số học hay nguyên lý bất đối xứng ANN.</p>
+
+<h2>2.3. Kiểm thử phần mềm và phát hiện lỗi trên VDBMS</h2>
+<p>Các nghiên cứu gần đây của Xie et al. [12] (<em>arXiv:2506.02617</em>) chỉ ra rằng tỷ lệ lớn lỗi thực tế trong VDBMS thuộc nhóm <strong>lỗi logic bộ lọc, lỗi đồng bộ chỉ mục–dữ liệu và lỗi đồng thời</strong>. Wang et al. [13] (<em>arXiv:2502.20812</em>) định vị <strong>bài toán Oracle</strong> [7] cho truy vấn hỗn hợp ANN + filter là thách thức hàng đầu của thập kỷ tới. Kết hợp kiểm thử đột biến [8] và đối chiếu vi sai giữa các cài đặt độc lập là hướng tiếp cận nền tảng để đảm bảo độ tin cậy của chính bộ kiểm chứng.</p>
+
+<h2>2.4. Khoảng trống nghiên cứu và định vị đề tài</h2>
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th style="width:20%;">Tiêu chí</th>
+      <th style="width:19%;">Benchmark VDBMS</th>
+      <th style="width:20%;">Jepsen / Elle / Porcupine</th>
+      <th style="width:18%;">Fuzzing VDBMS tĩnh</th>
+      <th style="width:23%;">VDB Verifier (Đề tài này)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Mục tiêu chính</strong></td><td>QPS, Latency, Recall</td><td>Cô lập / Tuyến tính hóa</td><td>Crash, lỗi đơn luồng</td><td><strong>Nguyên tử &amp; Nhất quán theo hợp đồng</strong></td></tr>
+    <tr><td><strong>Hợp đồng theo DBMS</strong></td><td>Không</td><td>SQL / Key-Value</td><td>Hạn chế</td><td><strong>PG-AUTOCOMMIT, QD-WAIT/NOWAIT</strong></td></tr>
+    <tr><td><strong>Đồng thời &amp; <code>INDET</code></strong></td><td>Không</td><td>Có</td><td>Rất hạn chế</td><td><strong>Có (<span class="cal">𝒮</span><sub>adm</sub>, <code>settle_ns</code>, <code>P8</code>)</strong></td></tr>
+    <tr><td><strong>Tách sai số ANN</strong></td><td>Chỉ đo Recall</td><td>Không áp dụng</td><td>Dễ báo giả (<code>B1</code>)</td><td><strong>Có (Cổng 4 + <code>Recall@K</code> xét hòa)</strong></td></tr>
+    <tr><td><strong>Tách lỗi ứng dụng</strong></td><td>Không</td><td>Không</td><td>Không</td><td><strong>Có (Cổng 6 <code>P2-APP:APP-INVARIANT</code>)</strong></td></tr>
+    <tr><td><strong>Chống lỗi Oracle</strong></td><td>Không</td><td>Thủ công</td><td>Ít đề cập</td><td><strong>Gate G2: <code>refmodel_a</code> ↔ <code>refmodel_b</code></strong></td></tr>
+  </tbody>
+</table>
+
+<!-- ===================== CHƯƠNG 3 ===================== -->
+<h1>Chương 3. Phương pháp luận và Kiến trúc Hệ thống Kiểm chứng</h1>
+
+<h2>3.1. Kiến trúc kiểm chứng Hai Pha (Online Ghi vết Docker → Offline Chấm bài)</h2>
+<p>VDB Verifier tách biệt hoàn toàn pha thu thập vết thực thi (<strong>Pha 1 — Online</strong>) và pha suy luận kiểm chứng (<strong>Pha 2 — Offline</strong>) nhằm tránh ảnh hưởng thời gian chấm lên hành vi đồng thời của CSDL và đảm bảo khả năng tái lập tuyệt đối (Hình 1).</p>
+
+<div class="figure">
+  <img src="tong_the_quy_trinh_v2.png" alt="Tổng thể quy trình kiểm chứng Hai Pha VDB Verifier">
+  <div class="caption">Hình 1. Kiến trúc kiểm chứng Hai Pha (Online Ghi vết Docker → Offline Chấm bài 7 Cổng &amp; Gate G2) của VDB Verifier.</div>
+</div>
+
+<ul>
+  <li><strong>Pha 1 (Online):</strong> Harness đa luồng gửi các thao tác (<code>INSERT</code>, <code>UPSERT</code>, <code>UPDATE_VECTOR</code>, <code>UPDATE_META</code>, <code>DELETE</code>, <code>GET</code>, <code>SEARCH</code>) tới 3 container Docker qua <code>PgV11Adapter</code> (<code>psycopg</code>) và <code>QdrantRestV11Adapter</code> (<code>httpx</code>), ghi mốc thời gian bằng <code>CLOCK_MONOTONIC</code> và xuất bundle bất biến <code>specs/09</code> gồm <code>history.jsonl</code>, <code>values.json</code>, <code>contract.json</code>.</li>
+  <li><strong>Pha 2 (Offline):</strong> Bộ Kiểm tra 7 Cổng gọi <code>refmodel_a</code> tính <span class="cal">𝒮</span><sub>adm</sub>, chấm lần lượt Cổng 0–6, chạy bộ kiểm tuyến tính hóa <code>P8</code>, đối sánh 4 baseline <code>B1–B4</code> và niêm phong kết quả bằng <code>SHA256SUMS.txt</code>.</li>
+</ul>
+
+<h2>3.2. Hệ 7 nhãn nguồn gốc mệnh đề và Hồ sơ Hợp đồng Nhất quán</h2>
+<p>Mọi mệnh đề trong <code>profiles/contracts.yaml</code> được gắn nhãn nguồn gốc chặt chẽ: <span class="badge b-v">[V]</span> / <span class="badge b-v">[V(c)]</span> (cam kết hãng vô điều kiện / có điều kiện cấu hình — nguồn duy nhất cho <code>VIOLATION-V</code>), <span class="badge b-code">[CODE]</span> (xác minh mã nguồn upstream), <span class="badge b-r">[R]</span> (kỳ vọng ngữ nghĩa tối thiểu — nguồn của <code>VIOLATION-R</code>), cùng <span class="badge b-ng">[NG]</span>, <span class="badge b-a">[A]</span>, <span class="badge b-na">[N/A]</span>. Ba hồ sơ hợp đồng hoạt động gồm:</p>
+<ul>
+  <li><strong><code>PG-AUTOCOMMIT</code> (<code>sync_linearizable</code>):</strong> PostgreSQL 18.7 + pgvector 0.8.7 (<code>PG-01..PG-08</code>), đảm bảo nguyên tử đơn lệnh trên cả cột vector và metadata, đọc từ snapshot MVCC nhất quán, <code>fsync=on</code>, <code>synchronous_commit=on</code>.</li>
+  <li><strong><code>QD-1NODE-WAIT</code> (<code>sync_linearizable</code>):</strong> Qdrant 1.19.2 &amp; 1.20.2 với <code>wait=true</code> (<code>QD-01..QD-13</code>), chỉ trả <code>OK</code> sau khi áp dụng vào segment cục bộ.</li>
+  <li><strong><code>QD-1NODE-NOWAIT</code> (<code>async_ordered</code>):</strong> Qdrant 1.19.2 với <code>wait=false</code>, trả về <code>ACK</code> kèm <code>opid</code> sau khi ghi WAL; đọc trễ sau <code>ACK</code> được ghi nhận là <code>permitted_anomaly</code> và <code>P8 = N/A</code>.</li>
+</ul>
+
+<h2>3.3. Mô hình hệ thống hình thức <span class="cal">𝒮</span><sub>adm</sub>, dung sai số học và hệ thuộc tính</h2>
+<p>Mỗi khóa <i>k</i> có trạng thái tách phiên bản <code>(vid, mid)</code> (vector và metadata). Mỗi lệnh ghi mang một trong 4 trạng thái <code>OK</code>, <code>ACK</code>, <code>FAIL</code>, <code>INDET</code> (kèm mốc ổn định <code>settle_ns</code>). Từ hai quan hệ cạnh xảy ra trước (<code>⇒f</code> theo <code>resp_ns &lt; inv_ns</code>) và thứ tự áp dụng (<code>→o</code> theo <code>opid</code>), tập trạng thái chấp nhận được <span class="cal">𝒮</span><sub>adm</sub>(<i>Q</i>, <i>k</i>) bao gồm mọi trạng thái tạo thành từ tập ghi bắt buộc <code>Must(Q, k)</code> kết hợp một tập con đóng dưới hợp lệ của <code>May(Q, k) \ Must(Q, k)</code>.</p>
+<p>Bộ sinh vector đảm bảo khoảng cách tối thiểu <code>δ<sub>min</sub> = 0,1</code> giữa các phiên bản để <code>decode_vec</code> giải mã chính xác <code>vid</code> (bit-exact trên PG; <code>ε<sub>dec</sub> = 1e-4</code> trên Qdrant). Khi đánh giá <code>SEARCH</code>, ngưỡng hòa <code>τ = 2e-4</code> (<code>τ<sub>score</sub> = 1e-4</code>) bảo vệ khỏi sai số làm tròn dấu phẩy động [9]. Hệ thuộc tính gồm: <code>P0</code> (hợp lệ <code>GET</code>), <code>P2</code> (nguyên tử lệnh đơn), <code>P2-APP</code> (tách lệnh ứng dụng → <code>APP-INVARIANT</code>), <code>P3</code> (đúng đắn bộ lọc chuẩn hóa <code>AND/OR/NOT/BETWEEN</code>), <code>P4</code> (xếp hạng Top-K theo nguyên lý bất đối xứng ANN → <code>ANN-MISS</code>) và <code>P8</code> (tuyến tính hóa toàn lịch sử).</p>
+
+<h2>3.4. Bộ Kiểm tra 7 Cổng và Hai Mô hình Tham chiếu độc lập</h2>
+<p>Bộ Kiểm tra 7 Cổng (<code>src/vdb_verifier/oracle/checker.py</code>) quy lỗi duy nhất qua 7 tầng: <strong>Cổng 0</strong> (xác minh manifest &amp; <code>EXPLAIN</code> kế hoạch quét trên PG), <strong>Cổng 1</strong> (tính nhất quán lịch sử), <strong>Cổng 2</strong> (giải mã <code>decode_vec</code> &amp; <code>m_wid</code>), <strong>Cổng 3</strong> (kiểm tra <code>P0/P3</code> qua <span class="cal">𝒮</span><sub>adm</sub>), <strong>Cổng 4</strong> (xếp hạng <code>P4</code> &amp; tách <code>ANN-MISS</code> kèm <code>Recall@K</code> xét hòa), <strong>Cổng 5</strong> (phân định <code>permitted_anomaly</code>), và <strong>Cổng 6</strong> (tách lỗi ứng dụng <code>P2-APP:APP-INVARIANT</code>).</p>
+<p>Để triệt tiêu lỗi Oracle, hai mô hình tham chiếu được cài đặt hoàn toàn độc lập: <strong><code>refmodel_a</code></strong> (tối ưu cắt mốc thời gian + DFS nhớ đệm + <code>bisect_right</code>) và <strong><code>refmodel_b</code></strong> (vét cạn trực tiếp theo định nghĩa toán học), chỉ cho phép đóng Gate G2 khi đạt <strong>0 mismatches</strong> trên đủ 3 tầng kiểm định.</p>
+
+<h2>3.5. Bộ kịch bản thực nghiệm (<code>S1–S13</code>) và 4 chiến lược đối chứng (<code>B1–B4</code>)</h2>
+<ul>
+  <li><strong>Kịch bản Scope B:</strong> <code>S1</code> (tuần tự), <code>S2</code> (đồng thời khóa nóng trên PG <code>RC/RR/SER</code> và Qdrant <code>WAIT/NOWAIT</code>), <code>S3</code> (cập nhật metadata + lọc <code>SEARCH</code>), <code>S4</code> (hỗn hợp <code>UPSERT/DELETE/GET/SEARCH</code>), <code>S5</code> (ghi đè cường độ cao), <code>S6</code> (tách lệnh ứng dụng <code>P2-APP</code>), <code>S8</code> (rollback/<code>INDET</code> trên PG), <code>S12</code> (kiểm soát âm tính HNSW 400 điểm, <code>m=4, ef_construct=4, hnsw_ef=1</code>), và <code>S13</code> (kiểm soát dương tính lỗi thực tế <code>#11075</code> với bộ lọc mâu thuẫn <code>must(electronics) ∧ must_not(electronics)</code>).</li>
+  <li><strong>4 Baseline đối chứng (RQ2):</strong> <code>B1</code> (so ANN vs Exact ngây thơ), <code>B2</code> (chỉ đếm lực lượng <code>|R| ≥ n<sub>min</sub></code>), <code>B3</code> (bỏ qua hợp đồng, ép <code>ACK = OK</code>), và <code>B4</code> (chấm tuần tự theo <code>resp_ns</code>).</li>
+</ul>
+
+<!-- ===================== CHƯƠNG 4 ===================== -->
+<div class="page-break"></div>
+<h1>Chương 4. Kết quả Thực nghiệm và Phân tích</h1>
+
+<h2>4.1. Thiết lập môi trường Docker khóa cứng và quy mô chiến dịch 10 seeds</h2>
+<p>Toàn bộ số liệu trong chương này được trích xuất trực tiếp từ chiến dịch thực nghiệm chính thức <code>runs/campaign_10seeds/</code> (10 seeds <code>401–410</code>, niêm phong bằng <code>SHA256SUMS.txt</code>, sử dụng Bộ Kiểm tra 7 Cổng phiên bản <code>1.0.0-refmodel-a</code>) chạy trên 3 container Docker cô lập tài nguyên (<code>4 CPU / 2 GiB RAM</code>, lắng nghe <code>127.0.0.1</code>, tắt telemetry): <strong>PostgreSQL 18.7 + pgvector 0.8.7</strong> (10 cấu hình), <strong>Qdrant 1.19.2</strong> (8 cấu hình) và <strong>Qdrant 1.20.2</strong> (1 cấu hình đối chứng <code>S13</code>). Tổng quy mô đạt <strong>19 cấu hình × 10 seeds = 190 lượt chạy độc lập</strong> với <strong>21.700 thao tác thực tế</strong>.</p>
+
+<h2>4.2. Thẩm định độ tin cậy của Trọng tài tham chiếu (Gate G2)</h2>
+<p>Hai mô hình độc lập <code>refmodel_a</code> và <code>refmodel_b</code> được đối chiếu chéo tự động bằng <code>diff_model_ab.py</code> qua đủ 3 tầng kiểm định (Bảng 1), đạt <strong>100% trùng khớp (10.618 / 10.618 phép đọc, 0 bất đồng, 0 <code>UNKNOWN</code>)</strong>, qua đó đóng hoàn toàn Gate G2 và loại trừ rủi ro lỗi công cụ chấm.</p>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th>Tầng kiểm định</th>
+      <th>Tập dữ liệu</th>
+      <th class="num">Số bundle</th>
+      <th class="num">Tổng lệnh đọc</th>
+      <th class="num"><code>UNKNOWN</code></th>
+      <th class="num">Mismatches</th>
+      <th class="center">Trạng thái</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Tầng 1 (Conformance)</strong></td><td>18 test mẫu (<code>F01–F18</code>, so thêm <code>expected.jsonl</code>)</td><td class="num">18</td><td class="num">21</td><td class="num">0</td><td class="num"><strong>0</strong></td><td class="center"><span class="badge b-ok">PASS (A==B==exp)</span></td></tr>
+    <tr><td><strong>Tầng 2 (Differential)</strong></td><td>800 test vi sai ngẫu nhiên (<code>D001–D800</code>)</td><td class="num">800</td><td class="num">5.947</td><td class="num">0</td><td class="num"><strong>0</strong></td><td class="center"><span class="badge b-ok">PASS (A==B)</span></td></tr>
+    <tr><td><strong>Tầng 3 (Log thực tế)</strong></td><td>190 lượt chạy Docker thật (<code>runs/campaign_10seeds</code>)</td><td class="num">190</td><td class="num">4.650</td><td class="num">0</td><td class="num"><strong>0</strong></td><td class="center"><span class="badge b-ok">PASS (A==B)</span></td></tr>
+    <tr class="row-total"><td>Tổng cộng</td><td>Toàn bộ 3 tầng kiểm định</td><td class="num">1.008</td><td class="num">10.618</td><td class="num">0</td><td class="num">0</td><td class="center"><span class="badge b-ok">100% MATCH (GO)</span></td></tr>
+  </tbody>
+</table>
+
+<h2>4.3. Kết quả RQ1 — Mức độ tuân thủ Tính Nguyên tử và Tính Nhất quán</h2>
+
+<div class="figure">
+  <img src="bieu_do_rq1_ket_qua_thuc_nghiem.png" alt="Biểu đồ kết quả thực nghiệm RQ1 trên 190 lượt chạy thật">
+  <div class="caption">Hình 2. Tổng hợp kết quả thực nghiệm RQ1 trên 19 cấu hình × 10 seeds (190 lượt chạy thật, 21.700 thao tác).</div>
+</div>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th>Hệ CSDL</th>
+      <th class="center">Kịch bản</th>
+      <th>Hợp đồng</th>
+      <th class="center">Cô lập</th>
+      <th class="num">Lượt</th>
+      <th class="num">Thao tác</th>
+      <th class="num">Vi phạm DB</th>
+      <th class="center"><code>P8</code></th>
+      <th>Chi tiết phán quyết (10 seeds 401–410)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S1</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">500</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=150; P3:PASS=50; P4:PASS=50</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S2</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">850</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=400</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S2</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RR</td><td class="num">10</td><td class="num">850</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=400</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S2</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">SER</td><td class="num">10</td><td class="num">850</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=400</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S3</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">500</td><td class="num">0</td><td class="center">PASS</td><td><code>P3:PASS=100; P4:PASS=100</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S4</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">600</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=100; P3:PASS=100; P4:PASS=100</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S5</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">850</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=400</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S6</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">700</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=100; P2-APP:APP-INVARIANT=100</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S8</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">400</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=50</code></td></tr>
+    <tr><td>PostgreSQL 18.7</td><td class="center"><code>S12</code></td><td><code>PG-AUTOCOMMIT</code></td><td class="center">RC</td><td class="num">10</td><td class="num">6.400</td><td class="num">0</td><td class="center">PASS</td><td><code>P3:PASS=400; P4:PASS=400</code></td></tr>
+    <tr><td>Qdrant 1.19.2</td><td class="center"><code>S2</code></td><td><code>QD-1NODE-WAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">500</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=100</code></td></tr>
+    <tr><td>Qdrant 1.19.2</td><td class="center"><code>S4</code></td><td><code>QD-1NODE-WAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">600</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=100; P3:PASS=100; P4:PASS=100</code></td></tr>
+    <tr><td>Qdrant 1.19.2</td><td class="center"><code>S6</code></td><td><code>QD-1NODE-WAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">700</td><td class="num">0</td><td class="center">PASS</td><td><code>P0:PASS=100; P2-APP:APP-INVARIANT=100</code></td></tr>
+    <tr><td>Qdrant 1.19.2</td><td class="center"><code>S2</code></td><td><code>QD-1NODE-NOWAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">900</td><td class="num">0</td><td class="center">N/A</td><td><code>P0:PASS=400</code></td></tr>
+    <tr><td>Qdrant 1.19.2</td><td class="center"><code>S4</code></td><td><code>QD-1NODE-NOWAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">600</td><td class="num">0</td><td class="center">N/A</td><td><code>P0:PASS=100; P3:PASS=100; P4:PASS=100</code></td></tr>
+    <tr><td>Qdrant 1.19.2</td><td class="center"><code>S6</code></td><td><code>QD-1NODE-NOWAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">700</td><td class="num">0</td><td class="center">N/A</td><td><code>P0:PASS=100; P2-APP:APP-INVARIANT=100</code></td></tr>
+    <tr><td>Qdrant 1.19.2</td><td class="center"><code>S12</code></td><td><code>QD-1NODE-WAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">4.400</td><td class="num">0</td><td class="center">PASS</td><td><code>P3:PASS=400; P4:ANN-MISS=185; P4:PASS=215</code></td></tr>
+    <tr class="row-highlight"><td>Qdrant 1.19.2</td><td class="center"><code>S13</code></td><td><code>QD-1NODE-WAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">400</td><td class="num">100</td><td class="center">PASS</td><td><code>P3:VIOLATION-R=100</code> (Lỗi thực tế #11075)</td></tr>
+    <tr><td><strong>Qdrant 1.20.2</strong></td><td class="center"><code>S13</code></td><td><code>QD-1NODE-WAIT</code></td><td class="center">—</td><td class="num">10</td><td class="num">400</td><td class="num"><strong>0</strong></td><td class="center">PASS</td><td><code>P3:PASS=100; P4:PASS=100</code> (Đã vá)</td></tr>
+    <tr class="row-total"><td>Tổng cộng</td><td class="center">19 cấu hình</td><td>—</td><td class="center">—</td><td class="num">190</td><td class="num">21.700</td><td class="num">100</td><td class="center">—</td><td>100 VIOLATION-R · 300 APP-INVARIANT · 185 ANN-MISS</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Bốn phát hiện chính từ RQ1:</strong> (1) Bắt ổn định <strong>100/100</strong> lỗi nhất quán bộ lọc thực tế <code>#11075</code> (<code>P3:VIOLATION-R</code>) trên Qdrant 1.19.2 qua 10/10 seeds và xác nhận <strong>0/100</strong> vi phạm trên bản vá Qdrant 1.20.2; (2) Đảm bảo tính nguyên tử mức lệnh đơn (<code>0</code> vi phạm <code>P0/P2</code>, <code>P8 = PASS</code>) trên mọi cấu hình đồng bộ; (3) Phân tách chính xác toàn bộ <strong>300</strong> ca đọc xé đôi do tách lệnh ứng dụng trên <code>S6</code> thành <code>P2-APP:APP-INVARIANT</code>; và (4) Tách sạch <strong>185</strong> ca sót Top-10 do HNSW trên Qdrant <code>S12</code> (<code>Recall@10 = 0,759 ± 0,040</code>) thành <code>P4:ANN-MISS</code> với 0 báo động giả.</p>
+
+<h2>4.4. Kết quả RQ2 — Đối sánh Bộ Kiểm tra 7 Cổng với 4 Baseline (<code>B1–B4</code>)</h2>
+
+<div class="figure">
+  <img src="bieu_do_rq2_so_sanh_baseline.png" alt="Biểu đồ đối sánh RQ2 giữa Bộ Kiểm tra 7 Cổng và 4 Baseline B1–B4">
+  <div class="caption">Hình 3. Đối sánh Precision, Recall, F1-score giữa Bộ Kiểm tra 7 Cổng và 4 Baseline B1–B4 cùng phân phối Recall@10 trên S12.</div>
+</div>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th>Phương pháp kiểm chứng</th>
+      <th class="num">TP</th>
+      <th class="num">FP</th>
+      <th class="num">FN</th>
+      <th class="num">Precision</th>
+      <th class="num">Recall</th>
+      <th class="num">F1-score</th>
+      <th>Nguyên nhân sai lệch</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="row-total"><td>Checker 7 Cổng (Đề xuất)</td><td class="num">100</td><td class="num">0</td><td class="num">0</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td><td>Tách chuẩn 185 ANN-MISS, 300 APP-INVARIANT, đồng thời &amp; hợp đồng.</td></tr>
+    <tr><td><code>B1</code> (So ANN vs Exact ngây thơ)</td><td class="num">0</td><td class="num"><strong>185</strong></td><td class="num">100</td><td class="num">0,000</td><td class="num">0,000</td><td class="num">0,000</td><td>Đổ oan 185 ca sai số HNSW trên <code>S12</code>; không kiểm lọc <code>P3</code>.</td></tr>
+    <tr><td><code>B2</code> (Chỉ đếm lực lượng P4)</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>100</strong></td><td class="num">0,000</td><td class="num">0,000</td><td class="num">0,000</td><td>Chỉ kiểm <code>|R| ≥ n<sub>min</sub></code>, bỏ lọt toàn bộ 100 lỗi lọc <code>P3</code>.</td></tr>
+    <tr><td><code>B3</code> (Bỏ qua hợp đồng, ép <code>ACK=OK</code>)</td><td class="num">100</td><td class="num">0*</td><td class="num">0</td><td class="num">1,000*</td><td class="num">1,000</td><td class="num">1,000*</td><td><em>Chưa phát sinh trễ WAL trên localhost (xem Mục 5.1).</em></td></tr>
+    <tr><td><code>B4</code> (Chấm tuần tự theo <code>resp_ns</code>)</td><td class="num">100</td><td class="num"><strong>8</strong></td><td class="num">0</td><td class="num">0,926</td><td class="num">1,000</td><td class="num">0,962</td><td>Báo giả 8 ca trên 6 lượt đồng thời (<code>PG S2 RC/RR/SER</code>, <code>PG S5 RC</code>).</td></tr>
+  </tbody>
+</table>
+
+<h2>4.5. Kết quả RQ3 — Hiệu năng chấm Offline</h2>
+<p>Toàn bộ 190 lượt chạy (<strong>21.700 thao tác, 4.650 phép đọc</strong>) được chấm hoàn tất Offline (<code>refmodel_a</code> + 7 Cổng + tuyến tính hóa <code>P8</code>) chỉ trong <strong><code>6,66 giây</code></strong> tổng cộng: trung bình <strong><code>35,0 ms/lượt</code></strong>, trung vị <strong><code>7,4 ms/lượt</code></strong>, lớn nhất <strong><code>412,6 ms/lượt</code></strong> (lượt <code>S12</code> 640 thao tác), với tỷ lệ quá ngân sách <strong><code>UNKNOWN = 0 / 4.650 (0%)</code></strong>.</p>
+
+<!-- ===================== CHƯƠNG 5 ===================== -->
+<h1>Chương 5. Thảo luận, Đe dọa Hiệu lực, Kết luận và Hướng phát triển</h1>
+
+<h2>5.1. Thảo luận chuyên sâu</h2>
+<ul>
+  <li><strong>Đặc thù của Baseline <code>B3</code> trên đơn nút cục bộ:</strong> Do độ trễ áp dụng WAL cục bộ của Qdrant trên <code>localhost</code> rất nhỏ (<code>&lt; 1 ms</code>), chế độ <code>QD-1NODE-NOWAIT</code> chưa phát sinh đọc trễ sau <code>ACK</code> (<code>permitted_anomalies = 0</code>), khiến <code>B3</code> chưa bộc lộ báo động giả trong môi trường đơn nút. Tuy nhiên, logic <code>permitted_anomaly</code> đã được kiểm chứng đầy đủ trên tập test vi sai <code>async_ordered</code> (<code>F09–F10</code>, <code>D001–D800</code>) và sẽ phát huy vai trò trực tiếp ở môi trường cụm phân tán có độ trễ nhân bản.</li>
+  <li><strong>Khuyến nghị cho kỹ sư RAG/VDBMS:</strong> Kết quả 300 ca <code>P2-APP:APP-INVARIANT</code> trên <code>S6</code> cho thấy ngay cả với PostgreSQL ACID, việc tách rời cập nhật vector và metadata ngoài giao dịch vẫn liên tục tạo trạng thái xé đôi. Ứng dụng cần ưu tiên <code>UPSERT</code> nguyên tử và bổ sung test hồi quy cho bộ lọc phức hợp (<code>must</code> + <code>must_not</code>).</li>
+</ul>
+
+<h2>5.2. Quản trị 5 nhóm đe dọa tính hợp lệ (Threats to Validity)</h2>
+<ul>
+  <li><strong>Construct Validity:</strong> Bộ Kiểm tra 7 Cổng và bộ lọc chuẩn hóa <code>NOT NULL</code> ngăn chặn tuyệt đối việc đánh đồng sai số HNSW hay lỗi tầng ứng dụng thành lỗi DBMS.</li>
+  <li><strong>Internal Validity:</strong> Đối chiếu độc lập <code>refmodel_a</code> ↔ <code>refmodel_b</code> đạt 100% khớp (10.618/10.618) triệt tiêu lỗi Oracle; <code>CLOCK_MONOTONIC</code>, <code>settle_ns</code> và Cổng 0c <code>EXPLAIN</code> loại bỏ nhiễu đồng hồ và kế hoạch quét.</li>
+  <li><strong>External Validity:</strong> Mọi kết luận được giới hạn chặt trong đúng cấu hình đơn nút, phiên bản và tải thực nghiệm đã công bố; không suy rộng sang cụm phân tán chưa kiểm.</li>
+  <li><strong>Conclusion Validity:</strong> Không diễn giải <em>"0 vi phạm"</em> thành <em>"chứng minh hệ thống vô lỗi"</em> [10]; công bố đầy đủ tỷ lệ <code>UNKNOWN = 0%</code> và không loại run nào dựa trên phán quyết.</li>
+  <li><strong>Reproducibility:</strong> Khóa cứng Docker image, tài nguyên 4 CPU / 2 GiB, dải seed <code>401–410</code>, bundle 3 tệp và mã băm <code>SHA256SUMS.txt</code>.</li>
+</ul>
+
+<h2>5.3. Kết luận</h2>
+<div class="callout">
+  <div class="callout-title">Phát biểu Kết luận Khoa học Chuẩn hóa</div>
+  <p style="margin-bottom:0; font-style:italic;">"Trong môi trường đơn nút khóa cứng gồm PostgreSQL 18.7 + pgvector 0.8.7, Qdrant v1.19.2 và phiên bản đối chứng Qdrant v1.20.2 với cấu hình container, bộ lọc chuẩn hóa và dải seed 401–410 (190 lượt chạy, 21.700 thao tác) đã niêm phong trong <code>SHA256SUMS.txt</code>, Bộ Kiểm tra 7 Cổng sử dụng <code>refmodel_a</code> (đã đối chiếu đạt 0 bất đồng với <code>refmodel_b</code> trên 18 test mẫu, 800 lịch sử vi sai và 190 log thật — tổng 10.618 phép đọc) ghi nhận <strong>0 ca <code>VIOLATION-V</code></strong>, <strong>100 ca <code>VIOLATION-R</code></strong> (100% thuộc lỗi lọc <code>#11075</code> trên Qdrant 1.19.2 và giảm về 0 trên Qdrant 1.20.2), <strong>300 ca <code>P2-APP:APP-INVARIANT</code></strong>, <strong>185 ca <code>P4:ANN-MISS</code></strong> và <strong>0 ca <code>UNKNOWN</code></strong> (<code>Decisive Rate = 100%</code>), đạt <strong><code>Precision = Recall = F1 = 1,000</code></strong> so với 4 baseline <code>B1–B4</code> với tổng thời gian chấm Offline <strong>6,66 giây</strong>. Kết quả này cung cấp bằng chứng thực nghiệm có truy vết trong miền vận hành đã khai báo và không chứng minh tính đúng đắn tổng quát cho toàn bộ hệ thống."</p>
+</div>
+
+<h2>5.4. Hạn chế và hướng phát triển tiếp theo</h2>
+<ul>
+  <li>Mở rộng sang cụm phân tán đa nút (Qdrant Cluster, Milvus) kết hợp tiêm lỗi mạng có kiểm soát (Toxiproxy) để kiểm chứng sâu cửa sổ bất đồng bộ <code>QD-CLUSTER</code> và đối chứng <code>B3</code>.</li>
+  <li>Mở rộng cỡ mẫu chiến dịch xác nhận thống kê lên <code>K ≥ 59</code> lượt/ô trên dải <code>seed ≥ 100.000</code> để siết cận trên Clopper–Pearson một phía 95% xuống dưới 5%.</li>
+  <li>Mở rộng tập toán tử lọc sang mảng lồng nhau, tìm kiếm toàn văn và truy vấn đa vector (dense + sparse hybrid).</li>
+</ul>
+
+<!-- ===================== PHỤ LỤC ===================== -->
+<div class="page-break"></div>
+<h1>Phụ lục A. Danh mục Bằng chứng Kỹ thuật (E01–E22) &amp; Cấu hình Docker</h1>
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th style="width:15%;">Mã ID</th>
+      <th style="width:32%;">Nguồn Tài liệu Kỹ thuật Chính thức</th>
+      <th style="width:53%;">Đường dẫn Nguồn &amp; Phạm vi Chứng cứ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>E01–E03b</code></td><td>PostgreSQL 18 Docs — Transactions, Isolation, MVCC</td><td><code>https://www.postgresql.org/docs/18/{tutorial-transactions,transaction-iso,mvcc}.html</code> — xác minh <code>PG-01, PG-02, PG-05a</code>.</td></tr>
+    <tr><td><code>E04, E15, E20</code></td><td>pgvector v0.8.7 Upstream Repository &amp; Releases</td><td><code>https://github.com/pgvector/pgvector/tree/v0.8.7</code> — xác minh <code>PG-03, PG-04, PG-05b, PG-07, PG-08</code> và bản vá <code>CVE-2026-103484</code>.</td></tr>
+    <tr><td><code>E05</code></td><td>PostgreSQL 18 Docs — WAL Configuration</td><td><code>https://www.postgresql.org/docs/18/runtime-config-wal.html</code> — xác minh <code>PG-06</code> (<code>fsync=on, synchronous_commit=on</code>).</td></tr>
+    <tr><td><code>E06–E09b</code></td><td>Qdrant v1.19.2 Points, Optimizer, Storage &amp; Consistency</td><td><code>https://qdrant.tech/documentation/{manage-data/points,ops-optimization/optimizer,manage-data/storage,scaling/consistency-guarantees}</code> — xác minh <code>QD-01..QD-08</code>.</td></tr>
+    <tr><td><code>E16, E18, E22</code></td><td>Qdrant v1.19.x API, Search &amp; Payload Indexing</td><td><code>https://api.qdrant.tech/v-1-19-x/llms.txt</code> và <code>https://qdrant.tech/documentation/{search/search,manage-data/indexing}</code> — xác minh <code>QD-09..QD-13</code> &amp; lỗi <code>#11075</code>.</td></tr>
+    <tr><td><code>E10–E14, E17, E19, E21</code></td><td>Milvus v2.6.x Official Docs <em>(Tham khảo mở rộng)</em></td><td><code>https://milvus.io/docs/v2.6.x</code> — tư liệu đối chiếu kiến trúc cho định hướng mở rộng cụm phân tán.</td></tr>
+  </tbody>
+</table>
+
+<h2>Cấu hình Môi trường Thực nghiệm Khóa cứng (<code>infra/docker-compose.yml</code>)</h2>
+<ul>
+  <li><strong><code>vdb_pgvector_18_7</code>:</strong> <code>pgvector/pgvector:0.8.7-pg18-bookworm</code> · <code>127.0.0.1:55432</code> · 4 CPU / 2 GiB · <code>synchronous_commit=on, fsync=on, full_page_writes=on, max_connections=200</code>.</li>
+  <li><strong><code>vdb_qdrant_1_19_2</code>:</strong> <code>qdrant/qdrant:v1.19.2</code> · <code>127.0.0.1:56333</code> · 4 CPU / 2 GiB · đơn nút (<code>shard=1, replica=1</code>), tắt telemetry.</li>
+  <li><strong><code>vdb_qdrant_1_20_2</code>:</strong> <code>qdrant/qdrant:v1.20.2</code> · <code>127.0.0.1:56433</code> · 4 CPU / 2 GiB · phiên bản đối chứng đã vá lỗi <code>#11075</code>.</li>
+</ul>
+
+<h1>Phụ lục B. Danh mục Tài liệu Tham khảo (Chuẩn IEEE)</h1>
+<ol class="ref-list">
+  <li>M. P. Herlihy and J. M. Wing, "Linearizability: A correctness condition for concurrent objects," <em>ACM Trans. Program. Lang. Syst. (TOPLAS)</em>, vol. 12, no. 3, pp. 463–492, 1990.</li>
+  <li>J. M. Wing and C. Gong, "Testing and verifying concurrent objects," <em>J. Parallel Distrib. Comput. (JPDC)</em>, vol. 17, no. 1–2, pp. 164–182, 1993.</li>
+  <li>P. B. Gibbons and E. Korach, "Testing shared memories," <em>SIAM J. Comput.</em>, vol. 26, no. 4, pp. 1208–1244, 1997.</li>
+  <li>N. Crooks, Y. Pu, L. Alvisi, and A. Clement, "Seeing is believing: A client-centric specification of database isolation," in <em>Proc. ACM PODC</em>, pp. 73–82, 2017.</li>
+  <li>A. Athalye, "Porcupine: A fast linearizability checker in Go," 2017. [Online]. Available: <code>https://github.com/anishathalye/porcupine</code>.</li>
+  <li>K. Kingsbury and P. Alvaro, "Elle: Inferring isolation anomalies from experimental observations," <em>Proc. VLDB Endow.</em>, vol. 14, no. 3, pp. 268–280, 2020.</li>
+  <li>E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, "The oracle problem in software testing: A survey," <em>IEEE Trans. Softw. Eng. (TSE)</em>, vol. 41, no. 5, pp. 507–525, 2015.</li>
+  <li>Y. Jia and M. Harman, "An analysis and survey of the development of mutation testing," <em>IEEE Trans. Softw. Eng. (TSE)</em>, vol. 37, no. 5, pp. 649–678, 2011.</li>
+  <li>N. J. Higham, <em>Accuracy and Stability of Numerical Algorithms</em>, 2nd ed. Philadelphia, PA: SIAM, 2002, §3.1.</li>
+  <li>J. A. Hanley and A. Lippman-Hand, "If nothing goes wrong, is everything all right? Interpreting zero numerators," <em>JAMA</em>, vol. 249, no. 13, pp. 1743–1745, 1983.</li>
+  <li>C. Wohlin et al., <em>Experimentation in Software Engineering</em>. Berlin: Springer, 2012.</li>
+  <li>Y. Xie et al., "Toward understanding bugs in vector database management systems," <em>arXiv:2506.02617</em> (Internetware '26), 2025/2026.</li>
+  <li>S. Wang et al., "Towards reliable vector database management systems: A software testing roadmap for 2030," <em>arXiv:2502.20812</em>, 2025.</li>
+  <li>Jepsen, "Consistency Models Documentation." [Online]. Available: <code>https://jepsen.io/consistency</code>.</li>
+</ol>
+
+</body>
+</html>
