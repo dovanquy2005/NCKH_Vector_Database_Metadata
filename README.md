@@ -45,7 +45,7 @@
 ## Kiến trúc Hai Pha
 
 <div align="center">
-  <img src="docs/tong_the_quy_trinh_v2.png" alt="Kiến trúc kiểm chứng Hai Pha và Bộ Kiểm tra 7 Cổng" width="96%">
+  <img src="docs/tong_the_quy_trinh_v2.png?v=2" alt="Kiến trúc kiểm chứng Hai Pha và Bộ Kiểm tra 7 Cổng" width="96%">
   <p><em>Pha 1 (Online) ghi vết hộp đen trên Docker thành bundle bất biến <code>specs/09</code> → Pha 2 (Offline) chấm bằng <code>refmodel_a</code> + Bộ Kiểm tra 7 Cổng &amp; <code>P8</code>.</em></p>
 </div>
 
