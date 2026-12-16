@@ -53,7 +53,7 @@
 
 ## Kết quả Thực nghiệm (10 Seeds: `401–410`)
 
-Chiến dịch chính thức thực thi **19 cấu hình × 10 seeds = 190 lượt chạy độc lập (21.700 thao tác thực tế)**, niêm phong toàn vẹn bằng `SHA256SUMS.txt`.
+Chiến dịch chính thức thực thi **19 cấu hình × 10 seeds = 190 lượt chạy độc lập (21.700 thao tác thực tế)**, niêm phong toàn vẹn bằng `SHA256SUMS.txt` và lưu trữ trọn gói tại [**GitHub Release `v1.1-results`**](https://github.com/dovanquy2005/NCKH_Vector_Database_Metadata/releases/tag/v1.1-results) (`campaign_10seeds_v1.1.zip`, 8,87 MB).
 
 ### Thẩm định Oracle (Gate G2)
 
@@ -150,3 +150,4 @@ docker compose -f infra/docker-compose.yml up -d
 | [Bao_Cao_NCKH_HoanChinh.md](docs/Bao_Cao_NCKH_HoanChinh.md) | Bản toàn văn Markdown đọc trực tiếp trên GitHub |
 | [Ket_Qua_Thuc_Nghiem_NCKH.md](docs/Ket_Qua_Thuc_Nghiem_NCKH.md) | Báo cáo chi tiết chương thực nghiệm 10 seeds (`RQ1–RQ3`) |
 | [Phuong_phap_luan_VectorDB_v2_HoanChinh.pdf](docs/Phuong_phap_luan_VectorDB_v2_HoanChinh.pdf) | Tài liệu đặc tả hình thức & phương pháp luận chi tiết |
+| [Release `v1.1-results` (`campaign_10seeds_v1.1.zip`)](https://github.com/dovanquy2005/NCKH_Vector_Database_Metadata/releases/tag/v1.1-results) | Trọn bộ 190 lượt chạy Docker thật (1.333 file, 8,87 MB) + CSV + `SHA256SUMS.txt` |
